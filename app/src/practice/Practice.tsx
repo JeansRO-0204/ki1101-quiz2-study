@@ -65,7 +65,7 @@ function Hub() {
         <ModeCard sub="past" icon={<IconBook size={22} />} tint="#5e5ce6" title="Past papers" text="Last year’s final (UAS 2025, both sessions, L7–L12) plus Quiz 2 papers 2021–2025 (L7–L10), in English and Indonesian, with step-by-step hints and worked solutions." meta={`${PAST_PAPERS.length} papers`} />
         <ModeCard sub="drill" icon={<IconInfinity size={24} />} tint="#af52de" title="Drill" text="Endless fresh numeric and conceptual problems with random values and full worked solutions." meta={`${GENERATORS.length} generators`} />
         <ModeCard sub="cards" icon={<IconCards size={22} />} tint="#ff9f0a" title="Flashcards" text="Leitner boxes at 1, 2, 4 and 8 days. Flip with Space, grade 1–4." meta={due ? `${due} due today` : 'nothing due'} accent={due > 0} />
-        <ModeCard sub="mock" icon={<IconTimer size={22} />} tint="#ff453a" title="Mock quiz" text="A timed mixed exam balanced across L7–L12. No feedback until you submit." meta="30 min" />
+        <ModeCard sub="mock" icon={<IconTimer size={22} />} tint="#ff453a" title="Mock quiz" text="A timed mixed exam, balanced across L7–L12 or following the lecturer’s kisi-kisi for the UAS. No feedback until you submit." meta="30 min" />
         <ModeCard sub="progress" icon={<IconChart size={22} />} tint="#30b857" title="Progress" text="Accuracy by lecture and topic, weak spots, backups." meta={atts.length ? `${pct(correct / atts.length)} of ${atts.length}` : 'no attempts yet'} />
         {store.flagged.length > 0 && (
           <button className="pr-mode flag" onClick={() => { setPreset({ flaggedOnly: true }); go('quiz') }}>

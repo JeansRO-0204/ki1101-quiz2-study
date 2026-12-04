@@ -53,6 +53,8 @@ const MOLS: Mol[] = [
   { f: 'C₅H₁₂', name: 'pentane', type: 0, e: 42, bp: 36.1, src: 's25', why: POLAR_WHY.lon('a hydrocarbon') },
   { f: 'C₆H₁₄', name: 'hexane', type: 0, e: 50, bp: 68.7, src: 's25', why: POLAR_WHY.lon('a hydrocarbon') },
   { f: 'CCl₄', name: 'carbon tetrachloride', type: 0, e: 74, bp: 76.7, src: 'general knowledge', why: POLAR_WHY.lon('a symmetric tetrahedron (C–Cl dipoles cancel)') },
+  { f: 'SF₆', name: 'sulfur hexafluoride', type: 0, e: 70, bp: -64, src: 'general knowledge; sublimes', why: POLAR_WHY.lon('a symmetric octahedron (L10 s23: the six S–F dipoles cancel)') },
+  { f: 'CO₂', name: 'carbon dioxide', type: 0, e: 22, bp: -78.5, src: 'general knowledge; sublimes', why: POLAR_WHY.lon('linear (the two C=O dipoles cancel)') },
   { f: 'H₂S', name: 'hydrogen sulfide', type: 1, e: 18, bp: -60, src: 's16 graph', why: POLAR_WHY.dd('bent') },
   { f: 'H₂Se', name: 'hydrogen selenide', type: 1, e: 36, bp: -41, src: 's16 graph', why: POLAR_WHY.dd('bent') },
   { f: 'PH₃', name: 'phosphine', type: 1, e: 18, bp: -88, src: 's16 graph', why: POLAR_WHY.dd('trigonal pyramidal') },

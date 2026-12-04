@@ -374,4 +374,167 @@ const gPhase: Generator = {
   },
 }
 
-export const generators: Generator[] = [gCount, gGeom, gBragg, gHeat, gPhase]
+/* =====================================================================
+   6. Packing efficiency = V(spheres in the cell) / V(cube)
+   Not on the slides, but asked in the UAS (and the paper gives V = 4/3 πr³).
+   Two-particle solids have no shortcut %: count each particle, find a from the touching line, divide.
+   ===================================================================== */
+type Lat = {
+  f: string; type: string
+  /** what sits where, in the UAS's wording */
+  where: string; whereId: string
+  nM: number; nX: number; countTex: string
+  /** a from the radii, and the line along which the particles touch */
+  a: (rM: number, rX: number) => number; aTex: string; touch: string
+  rM: number; rX: number; M: string; X: string
+}
+const rock = (f: string, M: string, X: string, rM: number, rX: number): Lat => ({
+  f, type: 'rock-salt (NaCl) type', M, X, rM, rX, nM: 4, nX: 4,
+  where: `${X} ions sit on every corner and every face centre; ${M} ions sit on every edge midpoint and at the body centre`,
+  whereId: `ion ${X} di semua titik sudut dan pusat muka; ion ${M} di semua tengah rusuk dan pusat badan`,
+  countTex: `${X}: 8\\times\\tfrac18 + 6\\times\\tfrac12 = 4;\\quad ${M}: 12\\times\\tfrac14 + 1 = 4`,
+  a: (m, x) => 2 * (m + x), aTex: 'a = 2(r_M + r_X)', touch: 'along an edge (corner X – edge-midpoint M – corner X)',
+})
+const csc = (f: string, M: string, X: string, rM: number, rX: number): Lat => ({
+  f, type: 'CsCl type', M, X, rM, rX, nM: 1, nX: 1,
+  where: `${X} ions sit on every corner; one ${M} ion sits at the body centre`,
+  whereId: `ion ${X} di semua titik sudut; satu ion ${M} di pusat badan`,
+  countTex: `${X}: 8\\times\\tfrac18 = 1;\\quad ${M}: 1`,
+  a: (m, x) => (2 * (m + x)) / Math.sqrt(3), aTex: '\\sqrt3\\,a = 2(r_M + r_X)', touch: 'along the body diagonal (corner – centre – corner)',
+})
+const fluor = (f: string, M: string, X: string, rM: number, rX: number): Lat => ({
+  f, type: 'fluorite (CaF₂) type', M, X, rM, rX, nM: 4, nX: 8,
+  where: `${M} ions sit on every corner and face centre; one ${X} ion sits at the centre of each of the 8 small cubes (⅛ of the cell)`,
+  whereId: `ion ${M} di semua titik sudut dan pusat muka; satu ion ${X} di pusat tiap 8 kubus kecil (⅛ sel)`,
+  countTex: `${M}: 8\\times\\tfrac18 + 6\\times\\tfrac12 = 4;\\quad ${X}: 8\\times 1 = 8`,
+  a: (m, x) => (4 * (m + x)) / Math.sqrt(3), aTex: '\\tfrac{\\sqrt3}{4}a = r_M + r_X', touch: 'along a quarter of the body diagonal (corner M – X in the small cube)',
+})
+const reo3 = (f: string, M: string, X: string, rM: number, rX: number): Lat => ({
+  f, type: 'anti-ReO₃ type (like UAS 2025 session 2)', M, X, rM, rX, nM: 3, nX: 1,
+  where: `${X} ions sit on every corner; ${M} ions sit on every edge midpoint`,
+  whereId: `ion ${X} di semua titik sudut; ion ${M} di semua tengah rusuk`,
+  countTex: `${X}: 8\\times\\tfrac18 = 1;\\quad ${M}: 12\\times\\tfrac14 = 3`,
+  a: (m, x) => 2 * (m + x), aTex: 'a = 2(r_M + r_X)', touch: 'along an edge (corner X – edge-midpoint M – corner X)',
+})
+/** Ionic radii in pm (general knowledge, Shannon-type values for the coordination in each lattice). */
+const LATS: Lat[] = [
+  rock('NaCl', 'Na⁺', 'Cl⁻', 102, 181), rock('KCl', 'K⁺', 'Cl⁻', 138, 181), rock('MgO', 'Mg²⁺', 'O²⁻', 72, 140),
+  rock('LiF', 'Li⁺', 'F⁻', 76, 133), rock('CaO', 'Ca²⁺', 'O²⁻', 100, 140), rock('KBr', 'K⁺', 'Br⁻', 138, 196),
+  csc('CsCl', 'Cs⁺', 'Cl⁻', 174, 181), csc('CsBr', 'Cs⁺', 'Br⁻', 174, 196), csc('CsI', 'Cs⁺', 'I⁻', 174, 220),
+  fluor('CaF₂', 'Ca²⁺', 'F⁻', 112, 131), fluor('SrF₂', 'Sr²⁺', 'F⁻', 126, 131), fluor('BaF₂', 'Ba²⁺', 'F⁻', 142, 131),
+  reo3('Cu₃N', 'Cu⁺', 'N³⁻', 77, 146),
+]
+const PACK_PCT: Record<Cell, number> = { SC: 52.4, BCC: 68.0, FCC: 74.0 }
+const sphere = (r: number) => (4 / 3) * Math.PI * r ** 3
+const gPack: Generator = {
+  id: 'l12-packing', title: 'Packing efficiency (one or two kinds of particle)', lecture: L, topic: 'Close packing of spheres', kind: 'numeric',
+  make() {
+    const PACK_HINT = 'Packing efficiency $= \\dfrac{\\text{volume of all spheres in one cell}}{\\text{volume of the cube}} \\times 100\\%$, with $V = \\tfrac43\\pi r^3$ for each sphere.'
+    if (R(0, 3) === 0) {
+      // one kind of atom: metal cell
+      const m = pick(METALS), C = CELL[m.cell], r = m.a / C.k, Vs = C.z * sphere(r), Vc = m.a ** 3, pct = (100 * Vs) / Vc
+      return {
+        ...base(gPack,
+          `${m.name[0].toUpperCase() + m.name.slice(1)} crystallises in a **${C.name}** cell with atomic radius $r = ${tx(r, 4)}$ pm. What percentage of the cell volume is filled by atoms (packing efficiency)?`,
+          `Atoms per cell: $Z = ${zWork[m.cell]}$. The atoms touch along ${C.line}: $${C.lineTex} = ${C.nr}r$, so $a = ${tx(C.k, 4)}r = ${tx(m.a, 4)}$ pm. Spheres: $${C.z}\\times\\tfrac43\\pi(${tx(r, 4)})^3 = ${tx(Vs, 4)}$ pm³; cube: $a^3 = ${tx(Vc, 4)}$ pm³. Packing $= ${tx(pct, 3)}\\%$ (the familiar ${PACK_PCT[m.cell]}% for ${m.cell}; it doesn't depend on r). Packing efficiency is general knowledge, not on the slides, but it was asked in the UAS.`,
+          2,
+          [PACK_HINT, `How many atoms does a ${C.name} cell hold, and along which line do they touch?`],
+          [`$Z = ${zWork[m.cell]}$.`, `$${C.lineTex} = ${C.nr}r \\Rightarrow a = ${tx(m.a, 4)}$ pm.`, `$V_{spheres} = ${tx(Vs, 4)}$ pm³, $V_{cube} = ${tx(Vc, 4)}$ pm³.`, `Packing $= ${tx(pct, 3)}\\%$.`],
+          [5, 14]),
+        kind: 'numeric', answer: pct, unit: '%', tol: { abs: 1 },
+        steps: [{ prompt: 'Atoms per unit cell Z', answer: C.z, tol: { abs: 0 } }, { prompt: 'Edge length a (pm)', answer: m.a, unit: 'pm', tol: { rel: 0.01 } }],
+      }
+    }
+    // two kinds of particle: no shortcut, V(spheres)/V(cube)
+    const t = pick(LATS), a = t.a(t.rM, t.rX)
+    const VM = t.nM * sphere(t.rM), VX = t.nX * sphere(t.rX), Vc = a ** 3, pct = (100 * (VM + VX)) / Vc
+    return {
+      ...base(gPack,
+        `A cubic ionic solid (${t.f}) has this cell: ${t.where}. Radii: $r(\\text{${t.M}}) = ${t.rM}$ pm, $r(\\text{${t.X}}) = ${t.rX}$ pm, and the cation and anion touch ${t.touch}. Calculate the **packing efficiency** (% of the cell volume filled by ions).`,
+        `This is the ${t.type}. With two different particles there is no ready-made percentage: count each, find $a$, then divide volumes.\n\n1. Count: $${t.countTex}$, i.e. ${t.f}.\n2. Edge: the ions touch ${t.touch}, so $${t.aTex}$ → $a = ${tx(a, 4)}$ pm.\n3. Spheres: $${t.nM}\\times\\tfrac43\\pi(${t.rM})^3 + ${t.nX}\\times\\tfrac43\\pi(${t.rX})^3 = ${tx(VM, 4)} + ${tx(VX, 4)} = ${tx(VM + VX, 4)}$ pm³.\n4. Cube: $a^3 = ${tx(Vc, 4)}$ pm³.\n5. Packing $= ${tx(VM + VX, 4)}/${tx(Vc, 4)} = ${tx(pct, 3)}\\%$.\n\nThe kisi-kisi warns that the UAS solid has two different particles, so the slide-style shortcut won't work: always do $\\Sigma V_{sphere}/V_{cube}$. (Packing efficiency and the radii are general knowledge, not from the slides.)`,
+        3,
+        [PACK_HINT, 'Count each kind of ion with the corner ⅛, edge ¼, face ½, body 1 rule.', `Find $a$ from the line where the ions touch: ${t.touch}.`],
+        [`Count: $${t.countTex}$.`, `$${t.aTex}$ → $a = ${tx(a, 4)}$ pm.`, `$V_{spheres} = ${tx(VM + VX, 4)}$ pm³.`, `$V_{cube} = ${tx(Vc, 4)}$ pm³.`, `Packing $= ${tx(pct, 3)}\\%$.`],
+        [10, 13, 14]),
+      kind: 'numeric', answer: pct, unit: '%', tol: { abs: 1 },
+      steps: [
+        { prompt: `Number of ${t.M} per cell`, answer: t.nM, tol: { abs: 0 } },
+        { prompt: `Number of ${t.X} per cell`, answer: t.nX, tol: { abs: 0 } },
+        { prompt: 'Edge length a (pm)', answer: a, unit: 'pm', tol: { rel: 0.01 } },
+      ],
+    }
+  },
+}
+
+/* =====================================================================
+   7. Clausius–Clapeyron: ln(P₂/P₁) = (ΔH_vap/R)(1/T₁ − 1/T₂)
+   Not on the slides, but given on the UAS formula sheet and asked every session.
+   ===================================================================== */
+const LIQ: { name: string; f: string; Hvap: number; bp: number }[] = [
+  { name: 'water', f: 'H₂O', Hvap: 40.7, bp: 100.0 },
+  { name: 'ethanol', f: 'C₂H₅OH', Hvap: 38.6, bp: 78.4 },
+  { name: 'propane', f: 'C₃H₈', Hvap: 19.1, bp: -42.1 },
+  { name: 'benzene', f: 'C₆H₆', Hvap: 30.8, bp: 80.1 },
+  { name: 'methanol', f: 'CH₃OH', Hvap: 35.3, bp: 64.7 },
+  { name: 'acetone', f: 'CH₃COCH₃', Hvap: 29.1, bp: 56.1 },
+  { name: 'diethyl ether', f: '(C₂H₅)₂O', Hvap: 26.5, bp: 34.6 },
+]
+const RJ = 8.314
+const CC = '\\ln\\dfrac{P_2}{P_1} = \\dfrac{\\Delta H_{vap}}{R}\\left(\\dfrac{1}{T_1} - \\dfrac{1}{T_2}\\right)'
+const gCC: Generator = {
+  id: 'l12-clausius', title: 'Clausius–Clapeyron: b.p. ↔ vapor pressure', lecture: L, topic: 'Vapor pressure of solids & boiling point', kind: 'numeric',
+  make() {
+    const l = pick(LIQ), T1 = l.bp + 273.15, H = l.Hvap * 1000
+    const data = `$\\Delta H_{vap} = ${l.Hvap}$ kJ/mol, normal boiling point ${degC(l.bp)}, $R = 8.314$ J mol⁻¹ K⁻¹`
+    const gk = ' (Clausius–Clapeyron is not on the slides; the UAS prints it on the formula sheet. ΔH_vap values are general knowledge.)'
+    const v = R(0, 2)
+    if (v === 0) {
+      // boiling point at another pressure
+      const P2 = pick([0.1, 0.2, 0.3, 0.5, 2, 3, 5]), lnR = Math.log(P2), invT2 = 1 / T1 - (RJ * lnR) / H, T2 = 1 / invT2, t2 = T2 - 273.15
+      return {
+        ...base(gCC,
+          `${l.name[0].toUpperCase() + l.name.slice(1)} (${l.f}): ${data}. Assuming ΔH_vap doesn't change with temperature, find the boiling point (in °C) when the external pressure is **${P2} atm**.`,
+          `At the normal boiling point the vapor pressure is $P_1 = 1$ atm at $T_1 = ${tx(T1, 5)}$ K. Boiling at ${P2} atm means $P_2 = ${P2}$ atm.\n$$${CC}$$\n$\\ln(${P2}/1) = ${tx(lnR, 4)}$. Solve for $1/T_2$: $\\dfrac{1}{T_2} = \\dfrac{1}{T_1} - \\dfrac{R\\ln(P_2/P_1)}{\\Delta H_{vap}} = ${tx(1 / T1, 4)} - \\dfrac{8.314(${tx(lnR, 4)})}{${H}} = ${tx(invT2, 4)}$ K⁻¹, so $T_2 = ${tx(T2, 4)}$ K $= ${tx(t2, 3)}$ °C. ${P2 < 1 ? 'Lower pressure → lower boiling point.' : 'Higher pressure → higher boiling point.'} Watch the sign: the UAS 2025 answer key got it backwards.${gk}`,
+          3,
+          ['At the normal boiling point the vapor pressure equals 1 atm. That is your $(P_1, T_1)$.', 'Use kelvin, and ΔH in J/mol so it matches R = 8.314.', `Sanity check: ${P2 < 1 ? 'less' : 'more'} pressure means the liquid boils at a ${P2 < 1 ? 'lower' : 'higher'} temperature.`],
+          [`$P_1 = 1$ atm, $T_1 = ${tx(T1, 5)}$ K; $P_2 = ${P2}$ atm.`, `$\\ln(P_2/P_1) = ${tx(lnR, 4)}$.`, `$1/T_2 = ${tx(invT2, 4)}$ K⁻¹.`, `$T_2 = ${tx(T2, 4)}$ K $= ${tx(t2, 3)}$ °C.`]),
+        kind: 'numeric', answer: t2, unit: '°C', tol: { abs: 1 },
+        steps: [
+          { prompt: 'T₁ in kelvin', answer: T1, unit: 'K', tol: { abs: 0.6 } },
+          { prompt: 'ln(P₂/P₁)', answer: lnR, tol: { abs: 0.01 } },
+          { prompt: 'T₂ in kelvin', answer: T2, unit: 'K', tol: { abs: 1 } },
+        ],
+      }
+    }
+    if (v === 1) {
+      // vapor pressure at another temperature
+      const t2 = Math.round(l.bp + pick([-40, -30, -20, -10, 10, 20])), T2 = t2 + 273.15
+      const lnR = (H / RJ) * (1 / T1 - 1 / T2), P2 = Math.exp(lnR)
+      return {
+        ...base(gCC,
+          `${l.name[0].toUpperCase() + l.name.slice(1)} (${l.f}): ${data}. Estimate its vapor pressure (in atm) at **${degC(t2)}**.`,
+          `Known point: $P_1 = 1$ atm at $T_1 = ${tx(T1, 5)}$ K (normal b.p.). Wanted: $P_2$ at $T_2 = ${tx(T2, 5)}$ K.\n$$${CC}$$\n$\\ln\\dfrac{P_2}{1} = \\dfrac{${H}}{8.314}\\left(${tx(1 / T1, 4)} - ${tx(1 / T2, 4)}\\right) = ${tx(lnR, 4)}$, so $P_2 = e^{${tx(lnR, 4)}} = ${tx(P2, 3)}$ atm. ${t2 < l.bp ? 'Below the normal b.p. the vapor pressure is under 1 atm.' : 'Above the normal b.p. the vapor pressure exceeds 1 atm.'}${gk}`,
+          2,
+          ['The normal boiling point is where the vapor pressure is exactly 1 atm.', 'Convert both temperatures to kelvin and ΔH to J/mol, then take e^(…) at the end.'],
+          [`$T_1 = ${tx(T1, 5)}$ K, $T_2 = ${tx(T2, 5)}$ K.`, `$\\ln(P_2/1) = ${tx(lnR, 4)}$.`, `$P_2 = ${tx(P2, 3)}$ atm.`]),
+        kind: 'numeric', answer: P2, unit: 'atm', tol: { rel: 0.03 },
+        steps: [{ prompt: 'ln(P₂/P₁)', answer: lnR, tol: { abs: 0.02 } }],
+      }
+    }
+    // ΔH_vap from two points
+    const t2 = Math.round(l.bp - pick([20, 30, 40])), T2 = t2 + 273.15, P2 = round(Math.exp((H / RJ) * (1 / T1 - 1 / T2)), 3)
+    const lnR = Math.log(P2), Hc = (RJ * lnR) / (1 / T1 - 1 / T2) / 1000
+    return {
+      ...base(gCC,
+        `The vapor pressure of ${l.name} (${l.f}) is **1.00 atm at ${degC(l.bp)}** and **${P2} atm at ${degC(t2)}**. Calculate $\\Delta H_{vap}$ in kJ/mol ($R = 8.314$ J mol⁻¹ K⁻¹).`,
+        `Take $P_1 = 1.00$ atm, $T_1 = ${tx(T1, 5)}$ K and $P_2 = ${P2}$ atm, $T_2 = ${tx(T2, 5)}$ K.\n$$\\Delta H_{vap} = \\frac{R\\ln(P_2/P_1)}{1/T_1 - 1/T_2} = \\frac{8.314(${tx(lnR, 4)})}{${tx(1 / T1 - 1 / T2, 4)}} = ${tx(Hc * 1000, 4)}\\ \\text{J/mol} = ${tx(Hc, 3)}\\ \\text{kJ/mol}$$${gk}`,
+        3,
+        ['Rearrange Clausius–Clapeyron for ΔH_vap.', 'Both ln(P₂/P₁) and (1/T₁ − 1/T₂) are negative here, so ΔH comes out positive.'],
+        [`$\\ln(P_2/P_1) = ${tx(lnR, 4)}$.`, `$1/T_1 - 1/T_2 = ${tx(1 / T1 - 1 / T2, 4)}$ K⁻¹.`, `$\\Delta H_{vap} = ${tx(Hc, 3)}$ kJ/mol.`]),
+      kind: 'numeric', answer: Hc, unit: 'kJ/mol', tol: { rel: 0.03 },
+      steps: [{ prompt: 'ln(P₂/P₁)', answer: lnR, tol: { abs: 0.01 } }],
+    }
+  },
+}
+
+export const generators: Generator[] = [gCount, gGeom, gBragg, gHeat, gPhase, gPack, gCC]

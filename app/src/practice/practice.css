@@ -314,3 +314,19 @@ button.pq-ord-chip { cursor: pointer; transition: transform .1s, border-color .1
 /* "Review in Materials" links beside hints and solutions */
 .hl-ref { text-decoration: none; color: var(--accent); }
 .pq-foot .hl-ref { flex: none; }
+
+/* Mock: kisi-kisi blueprint */
+.kisi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kisi-head h3 { margin: 0; }
+.kisi-all { display: inline-flex; gap: 2px; }
+.kisi-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.kisi-row input { margin-top: 3px; flex: none; width: 17px; height: 17px; accent-color: var(--accent); }
+.kisi-n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #f2f2f7; color: var(--muted); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.kisi-row.on .kisi-n { background: var(--accent); color: #fff; }
+.kisi-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.kisi-main b { font-size: 14.5px; font-weight: 600; }
+.kisi-orig { font-size: 12.5px; color: var(--muted); font-style: italic; }
+.kisi-note { font-size: 12.5px; color: #8a5a00; background: #fff8e6; border-radius: 7px; padding: 4px 8px; margin-top: 3px; }
+.kisi-meta { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.kisi-count { flex: none; font-size: 17px; min-width: 22px; text-align: right; }
+.kisi-row:not(.on) .kisi-main b, .kisi-row:not(.on) .kisi-count { color: var(--muted); }

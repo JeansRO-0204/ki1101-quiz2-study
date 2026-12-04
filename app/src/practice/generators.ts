@@ -745,8 +745,40 @@ const gMOCmp: Generator = {
   },
 }
 
+/* ---------- L9 s10: ΔH°rxn from bond energies (slide table values only) ---------- */
+const BE: Record<string, number> = { 'C–C': 348, 'C=C': 612, 'C≡C': 960, 'C–H': 412, 'C–N': 305, 'C≡N': 890, 'C–O': 360, 'C=O': 743, 'C–F': 484, 'C–Cl': 338, 'H–H': 436, 'H–F': 565, 'H–Cl': 431, 'H–N': 388, 'H–O': 463 }
+type Bonds = [string, number][]
+const RXNS: { eq: string; broken: Bonds; formed: Bonds }[] = [
+  { eq: 'H_2C{=}CH_2 + H_2 \\longrightarrow H_3C{-}CH_3', broken: [['C=C', 1], ['C–H', 4], ['H–H', 1]], formed: [['C–C', 1], ['C–H', 6]] },
+  { eq: 'H_2C{=}CH_2 + HCl \\longrightarrow H_3C{-}CH_2Cl', broken: [['C=C', 1], ['C–H', 4], ['H–Cl', 1]], formed: [['C–C', 1], ['C–H', 5], ['C–Cl', 1]] },
+  { eq: 'H_2C{=}CH_2 + H_2O \\longrightarrow H_3C{-}CH_2OH', broken: [['C=C', 1], ['C–H', 4], ['H–O', 2]], formed: [['C–C', 1], ['C–H', 5], ['C–O', 1], ['H–O', 1]] },
+  { eq: 'H_2C{=}CH_2 + HF \\longrightarrow H_3C{-}CH_2F', broken: [['C=C', 1], ['C–H', 4], ['H–F', 1]], formed: [['C–C', 1], ['C–H', 5], ['C–F', 1]] },
+  { eq: 'HC{\\equiv}CH + 2H_2 \\longrightarrow H_3C{-}CH_3', broken: [['C≡C', 1], ['C–H', 2], ['H–H', 2]], formed: [['C–C', 1], ['C–H', 6]] },
+  { eq: 'H_2C{=}O + H_2 \\longrightarrow H_3C{-}OH', broken: [['C=O', 1], ['C–H', 2], ['H–H', 1]], formed: [['C–H', 3], ['C–O', 1], ['H–O', 1]] },
+  { eq: 'HC{\\equiv}N + 2H_2 \\longrightarrow H_3C{-}NH_2', broken: [['C–H', 1], ['C≡N', 1], ['H–H', 2]], formed: [['C–H', 3], ['C–N', 1], ['H–N', 2]] },
+]
+const sumBE = (b: Bonds) => b.reduce((t, [k, n]) => t + n * BE[k], 0)
+const beTex = (b: Bonds) => b.map(([k, n]) => `${n > 1 ? `${n}` : ''}(${BE[k]})_{\\text{${k}}}`).join(' + ')
+const gBondE: Generator = {
+  id: 'bond-energy', title: 'ΔH° from bond energies', lecture: 'L9', topic: 'Bond properties', kind: 'numeric',
+  make() {
+    const x = pick(RXNS), br = sumBE(x.broken), fo = sumBE(x.formed), dH = br - fo
+    const used = [...new Set([...x.broken, ...x.formed].map(([k]) => k))].map((k) => `${k} ${BE[k]}`).join(', ')
+    return {
+      ...base(gBondE, 'L9',
+        `Estimate $\\Delta H^\\circ_{rxn}$ (kJ/mol) for $$\\mathrm{${x.eq}}$$ using average bond energies (kJ/mol, L9 s10): ${used}.`,
+        `$\\Delta H^\\circ_{rxn} = \\Sigma D(\\text{broken}) - \\Sigma D(\\text{formed})$ (L9 s10).\n\nBroken: $${beTex(x.broken)} = ${br}$ kJ.\n\nFormed: $${beTex(x.formed)} = ${fo}$ kJ.\n\n$\\Delta H^\\circ_{rxn} = ${br} - ${fo} = ${dH}$ kJ/mol (${dH < 0 ? 'exothermic: the new bonds are stronger in total' : 'endothermic'}). You can also count only the bonds that change; the unchanged C–H bonds cancel.`, 2),
+      hints: ['Draw the Lewis structures so you can count every bond, including double and triple bonds.', 'Breaking bonds costs energy (+), forming bonds releases it (−): ΔH = Σ broken − Σ formed.'],
+      work: [`Broken: $${br}$ kJ.`, `Formed: $${fo}$ kJ.`, `$\\Delta H = ${br} - ${fo} = ${dH}$ kJ/mol.`],
+      slides: [10],
+      kind: 'numeric', answer: dH, unit: 'kJ/mol', tol: { abs: 2 },
+      steps: [{ prompt: 'Σ bond energies broken (kJ)', answer: br, unit: 'kJ', tol: { abs: 1 } }, { prompt: 'Σ bond energies formed (kJ)', answer: fo, unit: 'kJ', tol: { abs: 1 } }],
+    }
+  },
+}
+
 export const GENERATORS: Generator[] = [
-  gWave, gPhoton, gBohr, gSeries, gPhoto, gQN, gCounts, gConfig, gUnpaired, gTrend, gIso, gDEN, gLattice, gValence, gFormal, gVSEPR, gHybrid, gSigmaPi, gMOBO, gMOMag, gMOCmp,
+  gWave, gPhoton, gBohr, gSeries, gPhoto, gQN, gCounts, gConfig, gUnpaired, gTrend, gIso, gDEN, gLattice, gValence, gFormal, gVSEPR, gHybrid, gSigmaPi, gMOBO, gMOMag, gMOCmp, gBondE,
   ...G11, ...G12,
 ]
 export const GEN_BY_ID = new Map(GENERATORS.map((g) => [g.id, g]))
