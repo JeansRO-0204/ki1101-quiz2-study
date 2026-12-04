@@ -1,7 +1,9 @@
-// Rangkuman: the one-page cram sheet for Quiz 2 (L7–L10). Markdown + KaTeX blocks, grouped by lecture.
+// Rangkuman: the one-page cram sheet for the final exam (L7–L12; L11/L12 parts live in ./cram). Markdown + KaTeX blocks, grouped by lecture.
 // Source of truth: knowledge/corpus.md (the slides). Formula lists are auto-appended per lecture from each
 // section's `formulas`, so blocks here focus on rules, tables, procedures and traps.
 import type { LectureId } from '../types'
+import { part as C11 } from './cram/L11'
+import { part as C12 } from './cram/L12'
 
 export interface CramBlock { title: string; md: string; figure?: string }
 export interface CramPart { lecture: LectureId; title: string; blocks: CramBlock[] }
@@ -550,4 +552,6 @@ Higher BO ⇒ shorter, stronger: NO⁺ (106 pm, 1025 kJ/mol) > NO (115, 630) > N
       },
     ],
   },
+  C11,
+  C12,
 ]

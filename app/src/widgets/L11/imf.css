@@ -1,0 +1,51 @@
+/* L11 widget: imf (IMF identifier + boiling-point ranking). All classes prefixed imf- */
+.imf-layout { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr); gap: 18px; align-items: start; }
+.imf-layout.compact { grid-template-columns: 1fr; }
+@media (max-width: 860px) { .imf-layout { grid-template-columns: 1fr; } }
+.imf-pick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.imf-select { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: var(--fill); font-size: 13.5px; max-width: 100%; flex: 1 1 200px; min-width: 0; }
+.imf-small { font-size: 12.5px; margin: 6px 0; }
+.imf-cap { font-size: 13.5px; margin: 6px 0 8px; }
+.imf-check { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+.imf-next { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+.imf-svg { width: 100%; height: auto; display: block; background: var(--fill); border: 1px solid var(--line); border-radius: var(--r); }
+.imf-mol { font-weight: 650; fill: var(--ink); }
+.imf-ion { font-weight: 700; font-size: 16px; fill: var(--ink); }
+.imf-t { font-size: 11.5px; fill: var(--muted); }
+.imf-lab { font-size: 13px; font-weight: 650; fill: var(--ink); }
+.imf-d { font-size: 14px; font-weight: 700; }
+.imf-d.pos { fill: var(--pos); } .imf-d.neg { fill: var(--neg); }
+.imf-legend text { font-size: 11px; fill: var(--muted); }
+.imf-cap path { transition: fill .4s; }
+
+.imf-ladder { margin-top: 10px; border: 1px solid var(--line); border-radius: var(--r); padding: 8px 10px; background: var(--fill); display: grid; gap: 5px; }
+.imf-ladder-h { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+.imf-rung { position: relative; display: grid; grid-template-columns: 1fr; padding: 5px 8px; border-radius: 8px; font-size: 12.5px; overflow: hidden; opacity: .5; transition: opacity .3s; }
+.imf-rung i { position: absolute; inset: 0 auto 0 0; background: var(--soft); border-radius: 8px; z-index: 0; transition: background .3s; }
+.imf-rung b, .imf-rung small { position: relative; z-index: 1; }
+.imf-rung small { color: var(--muted); font-size: 11px; }
+.imf-rung.on { opacity: 1; } .imf-rung.on i { background: var(--accent-soft); }
+.imf-rung.top i { background: var(--ok-soft); box-shadow: inset 0 0 0 1.5px rgba(52, 199, 89, .6); }
+
+.imf-opts { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.imf-opts.col { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.imf-opts button { border: 1.5px solid var(--line); background: var(--fill); border-radius: 10px; padding: 7px 14px; font-size: 13.5px; font-weight: 550; text-align: left; transition: border-color .15s, background .15s; }
+.imf-opts button:hover:not(:disabled) { border-color: var(--accent); }
+.imf-opts button.on { border-color: var(--accent); background: var(--accent-soft); }
+
+.imf-rankwrap { max-width: 720px; }
+.imf-chips { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.imf-chip { position: relative; border: 1.5px solid var(--line); background: var(--fill); border-radius: 12px; padding: 9px 16px; display: grid; justify-items: center; font-weight: 650; font-size: 15px; transition: border-color .15s, background .15s; }
+.imf-chip small { font-weight: 400; color: var(--muted); font-size: 11px; }
+.imf-chip:hover:not(:disabled) { border-color: var(--accent); }
+.imf-chip.on { border-color: var(--accent); background: var(--accent-soft); }
+.imf-chip:disabled { cursor: default; }
+.imf-rank { position: absolute; top: -8px; left: -8px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 11px; display: grid; place-items: center; }
+.imf-bars { display: grid; gap: 5px; margin: 12px 0 0; border-top: 1px solid var(--line); padding-top: 10px; }
+.imf-bar { display: grid; grid-template-columns: 84px 1fr 104px; gap: 8px; align-items: center; font-size: 12.5px; }
+.imf-bar span { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.imf-bar i { height: 12px; border-radius: 6px; background: #16a34a; transition: width .5s; }
+.imf-bar em { font-style: normal; color: var(--ink); text-align: right; } .imf-bar em small { color: var(--muted); }
+.imf-bars .btn { justify-self: start; margin-top: 6px; }
+@media (max-width: 420px) { .imf-bar { grid-template-columns: 70px 1fr 92px; } }

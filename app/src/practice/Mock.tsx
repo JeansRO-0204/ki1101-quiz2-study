@@ -1,6 +1,7 @@
-// Mock quiz: timed, mixed from bank + generators, balanced across L7–L10, no feedback until submit.
+// Mock quiz: timed, mixed from bank + generators, balanced across L7–L12, no feedback until submit.
 import { useState } from 'react'
 import { LECTURES, type LectureId, type Question } from '../types'
+import { SLIDE_COUNT } from '../lib/kit'
 import { WIDGET } from '../registry'
 import { GENERATORS } from './generators'
 import { POOL_Q, shuffled } from './pool'
@@ -8,7 +9,7 @@ import Session from './Session'
 import { go } from './ui'
 import { IconChevronLeft } from '../lib/icons'
 
-const SLIDES: Record<LectureId, number> = { L7: 43, L8: 42, L9: 72, L10: 142 }
+const SLIDES: Record<LectureId, number> = SLIDE_COUNT
 
 /** Allocate `n` questions across lectures (even, or proportional to slide counts), largest-remainder rounding. */
 function allocate(n: number, byLecture: 'even' | 'slides'): Record<LectureId, number> {

@@ -9,7 +9,7 @@ interface Store { notes: Note[]; active: string }
 type View = 'edit' | 'split' | 'preview'
 
 const mk = (title = 'Untitled', body = ''): Note => ({ id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), title, body, t: Date.now() })
-const WELCOME = `# Quiz 2 notes
+const WELCOME = `# Final exam notes
 
 Photon energy: $E = h\\nu = \\dfrac{hc}{\\lambda}$
 

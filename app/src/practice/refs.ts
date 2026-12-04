@@ -4,7 +4,12 @@ import type { LectureId, Question } from '../types'
 export interface Ref { lecture: LectureId; id: string; title: string }
 const R = (lecture: LectureId, id: string, title: string): Ref => ({ lecture, id, title })
 
+import { REFS as R11 } from './topicRefs/L11'
+import { REFS as R12 } from './topicRefs/L12'
+
 const BY_TOPIC: Record<string, Ref[]> = {
+  ...R11,
+  ...R12,
   'Light & photons': [R('L7', 'photon', 'Light as particles: photons'), R('L7', 'wave', 'Light as a wave')],
   'Photoelectric effect': [R('L7', 'photoelectric', 'Photoelectric effect')],
   'Line spectra & Bohr': [R('L7', 'spectrum', 'Hydrogen line spectrum & Rydberg'), R('L7', 'bohr', 'Quantisation & the Bohr model')],

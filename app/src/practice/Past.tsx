@@ -1,4 +1,4 @@
-// Past quizzes: list of past KI1101 Quiz 2 papers → full paper view, every part answerable with progressive hints and worked solutions.
+// Past papers: past KI1101 finals (UAS) and Quiz 2 papers → full paper view, every part answerable with progressive hints and worked solutions.
 import { useState } from 'react'
 import { Md, openInWorkspace } from '../lib/kit'
 import type { PastPaper, Question } from '../types'
@@ -13,8 +13,8 @@ import { go, setPreset } from './ui'
 import { AppIcon, IconPopOut, IconChevronLeft, IconChevronRight, IconFlag, IconInfoFill } from '../lib/icons'
 
 const T = {
-  en: { source: 'Papers pulled from the STEI-K 25 ACADS (academic drive) site.', title: 'Past quizzes', sub: 'Previous years’ KI1101 Quiz 2 papers with hints and worked solutions. Indonesian originals are kept: switch with EN / ID.', problems: 'problems', parts: 'parts', min: 'min', back: 'Past quizzes', constants: 'Constants given on the paper', soal: 'Problem', pts: 'pts', oos: 'Outside L7–L10: not on your quiz', none: 'No past papers loaded yet.', done: 'answered', quiz: 'Quiz me on all past questions' },
-  id: { source: 'Soal diambil dari situs ACADS (academic drive) STEI-K 25.', title: 'Kuis tahun lalu', sub: 'Soal Kuis 2 KI1101 tahun-tahun sebelumnya, lengkap dengan petunjuk dan pembahasan.', problems: 'soal', parts: 'bagian', min: 'menit', back: 'Kuis tahun lalu', constants: 'Tetapan yang diberikan', soal: 'Soal', pts: 'poin', oos: 'Di luar L7–L10: tidak keluar di kuis ini', none: 'Belum ada soal.', done: 'terjawab', quiz: 'Latihan semua soal tahun lalu' },
+  en: { source: 'Papers pulled from the STEI-K 25 ACADS (academic drive) site.', title: 'Past papers', sub: 'Last year’s KI1101 final (UAS, L7–L12) and previous Quiz 2 papers (L7–L10), with hints and worked solutions. Indonesian originals are kept: switch with EN / ID.', problems: 'problems', parts: 'parts', min: 'min', back: 'Past papers', constants: 'Constants given on the paper', soal: 'Problem', pts: 'pts', oos: 'Outside L7–L12: not on your final', none: 'No past papers loaded yet.', done: 'answered', quiz: 'Quiz me on all past questions' },
+  id: { source: 'Soal diambil dari situs ACADS (academic drive) STEI-K 25.', title: 'Soal tahun lalu', sub: 'Soal UAS KI1101 tahun lalu (L7–L12) dan Kuis 2 tahun-tahun sebelumnya (L7–L10), lengkap dengan petunjuk dan pembahasan.', problems: 'soal', parts: 'bagian', min: 'menit', back: 'Soal tahun lalu', constants: 'Tetapan yang diberikan', soal: 'Soal', pts: 'poin', oos: 'Di luar L7–L12: tidak keluar di UAS', none: 'Belum ada soal.', done: 'terjawab', quiz: 'Latihan semua soal tahun lalu' },
 }
 
 export default function Past({ arg }: { arg?: string }) {

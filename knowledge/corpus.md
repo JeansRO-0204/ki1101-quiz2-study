@@ -3511,3 +3511,1797 @@ C. CH2CH2
 D. CH2CHCH3
 E. C6H12 cyclohexane
 142
+
+# L11 — KI1001_11_Intermolecular_Forces_Liquid.pdf
+
+## [L11 s1] Week 15
+                            Week 15
+                            KI1101 General Chemistry 1
+
+                            Intermolecular
+Rino R. Mukti
+                            Forces and Liquid
+Division of Inorganic and
+Physical Chemistry
+FMIPA ITB
+
+## [L11 s2] Intermolecular Forces
+          Intermolecular Forces
+    • Important differences between gases, solids,
+      and liquids:
+       • Gases
+          • Expand to fill their container
+       • Liquids
+          • Retain volume, but not shape
+       • Solids
+          • Retain volume and shape
+
+
+
+
+2
+
+## [L11 s3] Intermolecular Forces
+                     Intermolecular Forces
+    • Physical State of molecule depends on
+       • Average kinetic energy of particles
+          • Recall KE  Tave
+       • Intermolecular Forces
+          • Energy of Inter-particle attraction
+    • Physical Properties of Gases, Liquids and Solids
+      determined by
+       • How tightly molecules are packed together
+       • Strength of attractions between
+         molecules
+
+
+
+
+3
+
+## [L11 s4] Intermolecular Attractions
+           Intermolecular Attractions
+    • Converting gas ⎯→ liquid or solid
+       • Molecules must get closer together
+          • Cool or compress
+    • Converting liquid or solid ⎯→ gas
+       • Requires molecules to move farther apart
+          • Heat or reduce pressure
+    • As T, Kinetic Energy of molecules 
+       • At certain T, molecules don’t have enough energy to
+         break away from one another’s attraction
+
+
+
+
+4
+
+## [L11 s5] Inter vs Intramolecular Forces
+               Inter vs Intramolecular Forces
+     • Intramolecular forces
+        • Covalent bonds within molecule
+        • Strong
+        • Hbond (HCl) = 431 kJ/mol
+     • Intermolecular forces
+        • Attraction forces between molecules
+        • Weak
+        • Hvaporization (HCl) = 16 kJ/mol
+
+    Covalent Bond (strong)        Intermolecular attraction (weak)
+
+
+          Cl      H                Cl       H
+
+5
+
+## [L11 s6] Electronegativity Review
+                 Electronegativity Review
+
+Electronegativity: Measure of attractive force that one atom in a
+  covalent bond has for electrons of the bond
+
+
+
+
+6
+
+## [L11 s7] Bond Dipoles
+                   Bond Dipoles
+• Two atoms with different electronegativity values share
+  electrons unequally
+• Electron density is uneven
+   • Higher charge concentration around more electronegative
+     atom
+• Bond dipoles
+   • Indicated with delta (δ) notation            H        F
+   • Indicates partial charge has arisen
+                                                      +        −
+                                                         
+
+
+                                                                   7
+
+## [L11 s8] Net Dipoles
+                           Net Dipoles
+    • Symmetrical molecules
+       • Even if they have polar bonds
+       • Are non-polar because bond dipoles cancel
+    • Asymmetrical molecules
+       • Are polar because bond dipoles do not cancel
+       • These molecules have permanent, net dipoles
+    • Molecular dipoles
+       • Cause molecules to interact
+       • Decreased distance between molecules increases amount of
+         interaction
+
+
+
+
+8
+
+## [L11 s9] Intermolecular Forces
+                    Intermolecular Forces
+    •       When substance melts or boils
+        •     Intermolecular forces are broken
+        •     Not covalent bonds
+    •       Responsible for non-ideal behavior of gases
+    •       Responsible for existence of condensed states of
+            matter
+    •       Responsible for bulk properties of matter
+        •     Boiling Points and Melting Points
+        •     Reflect strength of intermolecular forces
+
+
+
+
+9
+
+## [L11 s10] Important Types of Intermolecular
+     Important Types of Intermolecular
+                  Forces
+     1. Dipole-dipole forces
+       • Hydrogen bonds
+     2. London dispersion forces
+     3. Ion-dipole forces
+       • Ion-induced dipole forces
+
+
+
+10
+
+## [L11 s11] Dipole-dipole Attractions
+                   Dipole-dipole Attractions
+     • Occur only between polar      +   −     +   −
+       molecules
+        • Possess dipole moments
+     • Molecules need to be close
+       together                      −   +     −   +
+     • Polar molecules tend to
+       align their partial charges
+        • + to –                     +   −     +   −
+     • As dipole moment ,
+       intermolecular force 
+
+
+11
+
+## [L11 s12] Dipole-dipole Attractions
+                 Dipole-dipole Attractions
+
+     • Tumbling molecules
+       • Mixture of attractive and
+         repulsive dipole-dipole forces
+       • Attractions (- -) greater than
+         repulsions(- -)
+       • Get net attraction
+       • ~ 1% of covalent bond
+
+
+
+
+12
+
+## [L11 s13] Dipole-dipole Attractions
+               Dipole-dipole Attractions
+     • Interactions between net dipoles in polar molecules
+     • About 1% as strong as a covalent bond
+        • Decrease as molecular distance increases
+        • Drops off as 1/d3 (d = distance between dipoles)
+     • Dipole-dipole forces  with  polarity
+
+
+
+
+13
+
+## [L11 s14] Hydrogen Bonds
+                        Hydrogen Bonds
+     • Special type of Dipole-Dipole Interaction
+        • Very strong dipole-dipole attraction
+        • ~40 kJ/mol
+     • Occurs between H and highly electronegative atom (O, N, or F)
+        • H—F, H—O, and H—N bonds very polar
+           • e− s lie closer to X than to H, so high partial charges
+           • H only has 1 e−, so +H presents almost bare proton
+           • −X almost full −1 charge
+           • Element’s small size, means high charge density
+           • Positive end of one can get very close to negative end of another
+
+
+
+
+14
+
+## [L11 s15] Hydrogen Bonds
+            Hydrogen Bonds
+                                H   F   H   O
+H   O   H   O
+                    H                       H
+    H       H
+                H   N   H   O
+                                            H
+    H       H
+                    H       H
+                                H   F   H   N
+H   N   H   N
+                                            H
+    H       H               H
+
+                H   O   H   N
+
+                    H       H
+
+                                                15
+
+## [L11 s16] Hydrogen Bonds
+                          Hydrogen Bonds
+                                  • Boiling points of H
+                                    compounds of elements
+                                    of Groups IVA, VA, VIA,
+                                    and VIIA.
+                                  • Boiling points of
+                                    molecules with H
+                                    bonding are higher than
+
+
+     Boiling Point (°C)
+                                    expected.
+                                  • Don’t follow rule that BP
+                                     as MM  (London
+                                    forces )
+
+16
+
+## [L11 s17] Hydrogen Bonds in Water
+         Hydrogen Bonds in Water
+
+
+
+
+• Responsible for expansion of water as it freezes
+• Hydrogen bonding produces strong attractions in liquid
+• Hydrogen bonding (dotted lines) between
+  water molecules in ice form tetrahedral configuration
+
+                                                           17
+
+## [L11 s18] London Dispersion Forces
+         London Dispersion Forces
+• Intermolecular forces between                         Electrostatic
+                                                        attraction
+  nonpolar molecules
+                                                  e−              e−
+• Two neutral molecules (atoms) can
+                                                   2+                   2+
+  affect each other                                                e−
+                                                        e−
+   • Nucleus of 1 molecule (atom) attracts
+     e−’s of adjacent molecule (atom)
+                                             He atom 1            He atom 2
+   • Electron cloud distorts
+   • Temporary or instantaneous dipole
+     forms
+   • One instantaneous dipole can induce     −         +        −         +
+     another in adjacent molecule (atom)
+   • Results in net attractive force
+
+
+                                                                                  18
+
+## [L11 s19] London Forces
+     London Forces
+• When atoms near one another, their
+  valence electrons interact
+• Repulsion causes electron clouds in
+  each to distort and polarize
+• Instantaneous, induced dipoles
+  result from this distortion
+  • Effect enhanced with increased
+    particle mass
+  • Effect diminished by increased
+    distance between particles
+
+
+
+                                        19
+
+## [L11 s20] London Dispersion Forces
+                London Dispersion Forces
+     •       Instantaneous dipole-induced dipole attractions
+         •     London Dispersion Forces
+         •     London forces
+         •     Dispersion forces
+     •       Decrease as 1/d6 (d = distance between molecules)
+     •       Operate between all molecules
+         •     Neutral or net charged
+         •     Nonpolar or polar
+
+
+
+
+20
+
+## [L11 s21] London Dispersion Forces
+            London Dispersion Forces
+     •   Ease with which dipole moments can be induced and
+         thus London Dispersion Forces depends on
+         1. Polarizability
+         2. Molecular size
+            • Number atoms
+            • Molecular mass
+         3. Molecular Shape
+
+
+
+
+21
+
+## [L11 s22] Polarizability
+     Polarizability
+     ▪ Ease with which electron
+       distribution in neutral atom
+       (or molecule) can be distorted
+     ▪ Larger molecules = more polarizable
+       ▪ Larger number of e− s  greater ease of
+         distorting electron cloud
+       ▪ Magnitude of resulting partial charge is larger
+     ▪ London Forces  as MM 
+       ▪ More e−, less tightly held
+     ▪ London Forces  as electron cloud volume 
+22
+       ▪ Depends on size of atoms
+
+## [L11 s23] Your Turn!
+                            Your Turn!
+
+List all intermolecular forces for CH3CH2OH.
+
+A. H-bonding
+B. H-bonding, Dipole-Dipole, London
+C. Dipole-Dipole
+D. London
+E. London, H-bonding
+
+
+23
+
+## [L11 s24] Boiling Points of Halogen and Nobel Gases
+     Boiling Points of Halogen and Nobel Gases
+
+     Larger molecules have stronger London forces
+     and thus higher boiling points.
+
+
+
+
+24
+
+## [L11 s25] Number of Atoms in Molecule
+         Number of Atoms in Molecule
+• London forces depend on number atoms in molecule
+• Boiling point of hydrocarbons demonstrates this trend
+
+
+Formula BP at 1 atm, C Formula BP at 1 atm, C
+  CH4          −161.5         C5H12           36.1
+ C2H6           −88.6         C6H14           68.7
+ C3H8           −42.1            :              :
+ C4H10          −0.5          C22H46          327
+
+                                                          25
+
+## [L11 s26] How intermolecular Forces Determine Physical
+      How intermolecular Forces Determine Physical
+                      Properties
+
+
+
+
+     Hexane, C6H14                    Propane, C3H8
+     ▪ BP 68.7oC                       ▪BP –42.1oC
+     ▪ More sites (marked with *) along its chain where
+     attraction to other molecules can occur
+26
+
+## [L11 s27] Molecular Shape
+                   Molecular Shape
+     • Increased surface area available for contact = Increased
+       London Forces
+     • London dispersion forces between spherical molecules
+       are lower than chain-like molecules
+        • More compact molecules
+           • H’s not as free to interact with H’s on other
+             molecules
+        • Less compact molecules
+           • H’s have more chance to interact with H’s on
+             other molecules
+
+27
+
+## [L11 s28] Physical Origin of Shape Effect
+         Physical Origin of Shape Effect
+     • Small area for interaction• Larger area for
+                                   interaction
+
+
+
+
+      More compact – lower BP       Less compact – higher BP
+28
+
+## [L11 s29] Your Turn!
+                                 Your Turn!
+
+     Which species has a higher boiling point, Cl2 or HCl; F2 or HF ?
+
+     A. HCl; F2
+     B. Cl2; F2
+     C. HCl; HF
+     D. Cl2 ; HF
+
+
+
+29
+
+## [L11 s30] Ion-Dipole Attractions
+             Ion-Dipole Attractions
+     • Attractions between ion and charged end of polar
+       molecules
+        • Attractions can be quite strong as ions have full charges
+
+
+
+
+     (a) Negative ends of water dipoles surround cation
+30   (b) Positive ends of water dipoles surround anion
+
+## [L11 s31] Ion-Dipole Attractions
+                    Ion-Dipole Attractions
+             Attractions between ion and polar molecules
+
+     ▪ Positive charge of Al3+ ion
+       attracts partial negative
+       charges – on O of water
+       molecules
+     ▪ Ion-dipole attractions hold
+       water molecules to metal
+       ion in hydrate
+       ▪ Water molecules are found
+         at vertices of octahedron
+         around aluminum ion                               AlCl3·6H2O
+31
+
+## [L11 s32] Ion-induced Dipole Attractions
+      Ion-induced Dipole Attractions
+• Attractions between ion and dipole it induces on
+  neighboring molecules
+   • Depends on
+      • Ion charge and
+      • Polarizability of its neighbor
+   • Attractions can be quite strong as ion charge does NOT flicker on
+     and off like instantaneous dipoles of ordinary London forces
+   • Ex. I– and Benzene
+
+
+
+
+                                                                         32
+
+## [L11 s33] Intermolecular Attractions - Summary
+        Intermolecular Attractions - Summary
+     Dipole-dipole
+       • occur between neutral molecules with permanent dipoles;
+       • about 1% - 5% of covalent bond
+       • Mid range in terms of intermolecular forces
+       Hydrogen bonding
+          • Special type of dipole-dipole interaction
+          • Occur when molecules contain N—H,
+            H—F and O—H bonds
+          • About 5% to 10% of a covalent bond
+
+
+
+33
+
+## [L11 s34] Intermolecular Attractions - Summary
+         Intermolecular Attractions - Summary
+
+     London dispersion
+       • Present in all substances
+       • Weakest intermolecular forces
+       • Weak, but can lead to large net attractions
+     Ion-dipole
+       • Occur when ions interact with polar molecules
+       • Strongest intermolecular attraction
+     Ion-induced dipole
+       • Occur when ion induces dipole on neighboring particle
+       • Depend on ion charge and polarizability of its neighbor
+
+
+34
+
+## [L11 s35] Using Intermolecular Forces
+            Using Intermolecular Forces
+• Often can predict physical properties (like BP and MP) by
+  comparing strengths of intermolecular attractions
+     • Ion-Dipole                                             Strongest
+     • Hydrogen Bonding
+     • Dipole-Dipole
+     • London Dispersion Forces                               Weakest
+       • Larger, longer, heavier molecules have stronger IMFs
+       • Smaller, more compact, lighter molecules have
+         weaker IMFs
+
+
+
+35
+
+## [L11 s36] Learning Check
+Learning Check
+• Identify the kinds of intermolecular forces present in the
+  following compounds
+• Rank them in order of increasing boiling point: H2S,
+  CH3OH, CBr4, and Ne
+      S                 H                 Br          Ne
+ H         H
+                        C                 C          London
+                               H                Br
+               H    O              Br                forces
+                              H                Br
+ dipole-           Hydrogen             London       MM=20.2
+ dipole            bonding              forces
+                                    MM=331.6
+
+     CH3OH >H2S > CBr4 > Ne
+                                                               36
+
+## [L11 s37] Physical Properties that Depend on How Tightly
+     Physical Properties that Depend on How Tightly
+                     Molecules Pack
+     • Compressibility
+        • Measure of ability of substance to be forced into smaller
+          volume
+        • Determined by strength of intermolecular forces
+        • Gases highly compressible
+           • Molecules far apart
+           • Weak intermolecular forces
+        • Solids and liquids nearly incompressible
+           • Molecules very close together
+           • Stronger intermolecular forces
+
+
+
+
+37
+
+## [L11 s38] Intermolecular Forces Determine Strength
+     Intermolecular Forces Determine Strength
+           of Many Physical Properties
+
+     • Retention of Volume and Shape
+       • Solids keep both volume and shape
+          • Strongest intermolecular attractions
+          • Molecules closest
+       • Gases, keep nothing
+          • Weakest intermolecular attractions
+          • Molecules farthest apart
+       • Liquids keep volume, but not shape
+          • Attractions intermediate
+
+
+
+
+38
+
+## [L11 s39] Diffusion
+                         Diffusion
+     • Movement that spreads
+       one gas though another
+       gas to occupy space
+       uniformly
+     • Spontaneous
+       intermingling of
+       molecules of one gas
+       with molecules of
+       another gas
+
+
+         Occurs more rapidly in gases than in liquids
+         Hardly at all in solids
+39
+
+## [L11 s40] • In Gases
+                 • In Gases
+     Diffusion      • Molecules travel long
+                      distances between
+                      collisions
+                    • Diffusion rapid
+                 • In Liquids
+                    • Molecules closer
+                    • Encounter more collisions
+                    • Takes a long time to move
+                      from place to place
+                 • In Solids
+                    • Diffusion nonexistent at
+                      room temp
+                    • Will  at high Temp
+
+40
+
+## [L11 s41] Surface Tension
+                Surface Tension
+• Why does H2O bead up on
+  a freshly waxed car
+  instead of forming a layer?
+• Inside body of liquid
+   • Intermolecular forces in all
+     directions
+• Molecules at surface
+• IMF only pull down and to
+  side
+   • Fewer attractions, so free
+     to expand in direction with
+     no forces
+
+                                    41
+
+## [L11 s42] Surface Tension
+               Surface Tension
+• Tendency of liquid to take
+                                    Multiwell
+
+
+
+
+  shape that minimizes
+  surface area
+   • Molecules at surface have
+     higher potential energy
+     than those in bulk of liquid
+• Energy required to expand
+  or increase surface by unit                   ▪ Wax = nonpolar
+  area                                          ▪ H2O = polar
+                                                ▪ Water beads as wants
+                                                  to maximize attractions
+
+
+                                                                            42
+
+## [L11 s43] Surface Tension
+                                 Surface Tension
+• Liquids containing molecules with
+  strong intermolecular forces have
+  high surface tension
+     • Allows us to fill glass above rim
+        • Gives surface rounded appearance
+        • Surface acts as “skin” that lets water pile
+          up
+        • Surface resists expansion and pushes
+          back
+                                                        ▪ Surface Tension 
+                                                          as IMF 
+                                                        ▪ Surface Tension 
+                                                          as IMF 
+
+
+43
+
+## [L11 s44] Wetting
+      Wetting
+• Ability of liquid to spread
+  across surface to form thin
+  film
+• Greater similarity in
+  attractive forces between
+  liquid and surface, yields
+  greater wetting effect
+• Occurs only if
+  intermolecular attractive
+  force between surface and
+  liquid about as strong as
+  within liquid itself
+
+
+                                44
+
+## [L11 s45] Wetting
+                                   Wetting
+     Ex. H2O wets clean glass surface as it forms H bonds to SiO2
+      surface
+        • Does not wet greasy glass, as grease interacts weakly with water
+           • Only London dispersion forces
+           • Forms bead instead
+     Surfactants
+        • Added to detergents to lower surface tension of H2O
+        • Now water can get better access to surface to be cleaned
+
+
+
+
+45
+
+## [L11 s46] Surfactants
+                    Surfactants
+• Substances that have polar and non-polar characteristics
+• Long chain hydrocarbons with polar tail
+
+                                 O
+
+                                     O− Na+
+                                                      O
+                                                      S
+                                                  O       O− Na+
+                                                      O
+▪ Nonpolar end interacts with grease
+▪ Polar end interacts with H2O
+▪ Thus increasing solubility of grease in water
+                                                                   46
+
+## [L11 s47] Viscosity
+                      Viscosity
+• Resistance to flow
+• Measure of fluid’s resistance
+  to flow or changing form
+   • Larger molecules collide and
+     interact more often, impeding
+     their flow
+
+
+
+                                     www.chemistryexplained.com
+
+▪ Also called internal friction
+   ▪ Depends on intermolecular attractions
+   ▪ Molecular shape
+                                                                  47
+
+## [L11 s48] Viscosity
+                           Viscosity
+     • Viscosity  when Temperature 
+     • Most people associate liquids with viscosity
+        • Molasses more viscous than water
+     • Gases have viscosity
+        • Respond almost instantly to form-changing forces
+     • Solids, such as rocks
+        • Normally respond very slowly to forces acting to change their
+          shape
+     • For same size molecules, viscosity increases as strength of
+       Intermolecular Forces increases
+
+
+48
+
+## [L11 s49] Effect of Intermolecular Forces on Viscosity
+     Effect of Intermolecular Forces on Viscosity
+
+
+
+
+                               Ethylene glycol
+      Acetone                  • Polar molecule
+      • Polar molecule            • Hydrogen-bonding
+         • Dipole-dipole and      • Dipole-dipole and
+         • London forces          • London forces
+
+     Which is more viscous??
+49
+
+## [L11 s50] Your Turn!
+                            Your Turn!
+
+For each pair given, which is more viscose ?
+• CH3CH2CH2CH2OH, CH3CH2CH2CHO;
+• C6H14, C12H26; NH3(l ), PH3(l )
+
+A. CH3CH2CH2CH2OH; C6H14; NH3(l )
+B. CH3CH2CH2CH2OH; C12H26; NH3(l )
+C. CH3CH2CH2CHO; C6H14; PH3(l )
+D. CH3CH2CH2CHO; C12H26; NH3(l )
+E. CH3CH2CH2CH2OH; C12H26; PH3(l )
+
+50
+
+## [L11 s51] Solubility
+                               Solubility
+     • “Like dissolves like”
+        • To dissolve polar substance, use polar solvent
+        • To dissolve nonpolar substance, use nonpolar solvent
+     • Compare relative polarity of two substances
+        • Similar polarity means greater ability to interact with each
+          other
+        • Differing polarity means that they don’t interact; move past
+          each other
+     • Surfactants
+        • Both polar and non-polar characteristics
+        • Used to increase solubility
+
+
+
+51
+
+## [L11 s52] Your Turn!
+                   Your Turn!
+
+Which of the following are not expected to be
+soluble in water?
+A. HF
+B. CH4
+C. CH3OH
+D. All are soluble
+
+
+
+
+                                                52
+
+## [L11 s53] Phase Changes
+                       Phase Changes
+     • Changes of physical state
+        • Deal with motion of molecules
+     • As temperature changes
+        • Matter will undergo phase changes
+     • Liquid → Gas
+        • Evaporation
+        • As heat H2O, forms steam or water vapor
+        • Requires energy or source of heat to occur
+
+
+
+
+53
+
+## [L11 s54] Phase Changes
+                        Phase Changes
+     • Solid → Gas
+       • Sublimation
+       • Ice cubes in freezer, leave in long enough disappear
+       • Endothermic
+     • Gas → Liquid
+       • Cooling or Condensation
+       • Dew is H2O vapor condensing onto cooler ground
+       • Exothermic
+
+
+
+
+54
+
+## [L11 s55] Rate of Evaporation
+             Rate of Evaporation
+• Depends on
+    • Temperature
+    • Surface area
+    • Strength of
+      intermolecular
+      attractions
+• Molecules that escape
+  from liquid have larger
+  than average KE’s
+• When they leave
+    • Average KE of
+      remaining molecules
+      is less
+    • T lower
+                                   55
+
+## [L11 s56] Effect of Temperature on Evaporation Rate
+  Effect of Temperature on Evaporation Rate
+• For given liquid
+   • Rate of evaporation per
+     unit surface area  as T 
+• Why?
+   • At higher T, total fraction
+     of molecules with KE large
+     enough to escape is larger
+   • Result: rate of
+     evaporation is larger
+
+
+
+
+                                              56
+
+## [L11 s57] Kinetic Energy Distribution in Two Different Liquids
+     Kinetic Energy Distribution in Two Different Liquids
+                  A                                 B
+
+
+
+
+       • Smaller IMF’s          • Larger IMF’s
+       • Lower KE required to   • Higher KE required to
+         escape liquid            escape liquid
+57
+       • A evaporates faster    • B evaporates slower
+
+## [L11 s58] Changes of State Involve Equilibria
+     Changes of State Involve Equilibria
+
+• Fraction of molecules in condensed state is higher when
+  intermolecular attractions are higher
+• Intermolecular attractions must be overcome to
+  separate the particles, while separated particles are
+  simultaneously attracted to one another
+
+
+
+ condensed                            separated
+ phase                                phase
+
+                                                            58
+
+## [L11 s59] Before System Reaches Equilibrium
+     Before System Reaches Equilibrium
+     • Liquid is placed in empty
+       container
+       • Begins to evaporate
+     • Once in gas phase
+       • Molecules can condense
+         by
+       • Striking surface of liquid
+         and giving up some kinetic
+         energy
+
+
+59
+
+## [L11 s60] System at Equilibrium
+               System at Equilibrium
+
+     • Rate of evaporation =
+       rate of condensation
+     • Can occur in system
+       where molecules are
+       constrained to remain
+       close to liquid surface
+
+
+
+
+60
+
+## [L11 s61] Similar Equilibria Reached in Melting
+       Similar Equilibria Reached in Melting
+     Melting Point (mp)
+         • Solid begins to change into
+           liquid as heat added
+     • Dynamic Equilibria exists
+       between solid and liquid
+       states
+        • Melting (red arrows) and
+          freezing (black arrows) occur at
+          same rate
+        • As long as no heat added or
+          removed from equilibrium
+          mixture
+
+61
+
+## [L11 s62] Equilibria Reached in Sublimation
+     Equilibria Reached in Sublimation
+
+                      At equilibrium
+                      • Molecules evaporate
+                        from solid at same rate
+                        as molecules condense
+                        from vapor
+                      • Molecules sublime and
+                        condense on crystal at
+                        same rate
+
+
+
+62
+
+# L12 — KI1001_12_Solids.pdf
+
+## [L12 s1] Week 17
+                            Week 17
+                            KI1101 General Chemistry 1
+
+
+
+
+Rino R. Mukti
+                            Solids
+Division of Inorganic and
+Physical Chemistry
+FMIPA ITB
+
+## [L12 s2] Types of Solids
+                        Types of Solids
+    • Crystalline Solids
+       • Solids with highly regular arrangements of components
+    • Amorphous Solids
+       • Solids with considerable disorder in their structures
+
+
+
+
+2
+
+## [L12 s3] Crystalline Solids
+                    Crystalline Solids
+    • Unit Cell
+       • Smallest segment
+         that repeats
+         regularly
+       • Smallest repeating
+         unit of lattice
+       • 2-Dimensional Unit
+         Cells
+
+
+
+
+3
+
+## [L12 s4] Crystal Structures Have Regular Patterns
+    Crystal Structures Have Regular Patterns
+    • Lattice
+       • Many repeats of unit cell
+       • Regular, highly
+         symmetrical system
+       • Three (3) dimensional system of
+         points designating positions of
+         components
+          • Atoms
+          • Ions
+          • Molecules
+
+
+
+
+4
+
+## [L12 s5] Types of 3D Unit Cells
+            Types of 3D Unit Cells
+• Simple cubic
+   • Has one host atom at each corner
+   • Edge length a = 2r
+   • where r is radius of atom or ion
+• Body-centered cubic (BCC)
+   • Has one atom at each corner and one in
+     center
+   • Edge length         4r
+                   a=
+                        3
+• Face-centered cubic (FCC)
+   • Has one atom centered in each face, and one
+     at each corner
+   • Edge length
+                        a = 2 2r                   5
+
+## [L12 s6] Close Packing of Spheres
+           Close Packing of Spheres
+
+    ▪ Most efficient arrangement of spheres in 2-D
+    ▪ Each sphere has 6 nearest neighbors
+    ▪ Square lattice: 2-dimensional arrays
+        1 layer
+         st                   2 nd layer
+
+
+
+
+6
+
+## [L12 s7] Two Ways to Put on 3rd Layer
+      Two Ways to Put on 3rd Layer
+
+    Cubic lattice: 3-dimensional arrays
+
+
+
+
+    1. Directly above      2. Above holes in 1st layer
+    spheres in 1st layer      ▪ Remaining holes not
+                                covered by 2nd layer
+
+
+7
+
+## [L12 s8] 3D Simple Cubic Lattice
+            3D Simple Cubic Lattice
+                          Unit Cell
+
+
+
+
+    Portion of lattice—               Space filling
+        open view                       model
+8
+
+## [L12 s9] Other Cubic Lattices
+        Other Cubic Lattices
+    Face Centered   Body Centered
+        Cubic           Cubic
+
+
+
+
+9
+
+## [L12 s10] Ionic Solids
+                            Ionic Solids
+     Lattices of Alternating charges
+     • Want cations next to anions
+        • Maximizes electrostatic attractive forces
+        • Minimizes electrostatic repulsions
+     • Based on one of three basic lattices:
+        • Simple cubic
+        • Face centered cubic
+        • Body centered cubic
+
+
+
+
+10
+
+## [L12 s11] Common Ionic Solids
+                  Common Ionic Solids
+     Rock salt or NaCl
+       • Face centered cubic lattice of Cl ions (green)
+       • Na+ ions (blue) in all octahedral holes
+
+
+
+
+11
+
+## [L12 s12] Other Common Ionic Solids
+          Other Common Ionic Solids
+
+
+
+
+     Cesium Chloride,   Zinc Sulfide,      Calcium
+           CsCl             ZnS         Fluoride, CaF2
+
+12
+
+## [L12 s13] Spaces in Ionic Solids are filled with counter ions
+Spaces in Ionic Solids are filled with counter ions
+    • In NaCl
+       • Cl− ions form face-
+         centered cubic unit cell
+       • Smaller Na+ ions fill spaces
+         between Cl− ions
+    • Count atoms in unit cell
+       • Have 6 of each or 1:1
+         Na+:Cl− ratio
+
+
+
+
+                                                      13
+
+## [L12 s14] Counting Atoms per Unit Cell
+       Counting Atoms per Unit Cell
+• 4 types of sites in unit cell
+   • Central or body position – atom is completely contained in one
+     unit cell
+   • Face site – atom on face shared by two unit cells
+   • Edge site – atom on edge shared by four unit cells
+   • Corner site – atom on corner shared by eight unit cells
+
+
+   Site     Counts as Shared by X unit cells
+   Body           1                    1
+   Face          1/2                   2
+  Edge           1/4                   4
+  Corner         1/8                   8
+                                                                      14
+
+## [L12 s15] NaCl Crystal
+                  NaCl Crystal
+           Edge    Corner
+    Face
+                      Site # of Na+         # of Cl−
+                      Body      1               0
+                      Face      0          (6  12) = 3
+                      Edge (12  1 4 ) = 3      0
+                     Corner     0          (8  1 8) = 1
+                     Total        4             4
+Center
+
+
+
+
+                                                           15
+
+## [L12 s16] Learning Check:
+                  Learning Check:
+     Determine the number of each type of ion in
+     the unit cell.
+
+
+
+
+        1:1            4:4              4:8
+       CsCl            ZnS             CaF2
+16
+
+## [L12 s17] Some Factors Affecting Crystalline Structure
+Some Factors Affecting Crystalline Structure
+
+      • Size of atoms or ions involved
+      • Stoichiometry of salt
+      • Materials involved
+         • Some substances do not form crystalline solids
+
+
+
+
+ 17
+
+## [L12 s18] Amorphous Solids (Glass)
+               Amorphous Solids (Glass)
+     • Have little order, thus referred to as “super cooled liquids”
+     • Edges are not clean, but ragged due to the lack of order
+
+
+
+
+18
+
+## [L12 s19] X-ray Crystallography
+              X-ray Crystallography
+     • X-rays are passed through
+       crystalline solid
+     • Some x-rays are absorbed, most
+       re-emitted in all directions
+     • Some emissions by atoms are in
+       phase, others out of phase
+     • Emission is recorded on film
+
+
+
+19
+
+## [L12 s20] X-ray Diffraction
+                X-ray Diffraction
+
+
+
+
+     Experimental Setup     Diffraction Pattern
+20
+
+## [L12 s21] Interpreting Diffraction Data
+       Interpreting Diffraction Data
+
+• As x-rays hit atoms in
+  lattice they are
+  deflected
+• Angles of deflections
+  related to lattice spacing
+• So we can estimate
+  atomic and ionic radii
+  from distance data
+
+
+
+
+                                       21
+
+## [L12 s22] Interpreting Diffraction Data
+    Interpreting Diffraction Data
+Bragg Equation
+• nλ=2dsinθ
+  • n = integer (1, 2, …)
+  •  = wavelength of X–rays
+  • d = interplane spacing in
+    crystal
+  •  = angle of incidence and
+    angle of reflectance of
+    X–rays to various crystal
+    planes
+
+
+
+                                    22
+
+## [L12 s23] Using Diffraction Data
+                 Using Diffraction Data
+     The diffraction pattern of copper metal was measured
+     with x-ray radiation of wavelength of 1.315 Å. The first
+     order (n=1) Bragg diffraction peak was found at an angle
+     theta of 50.5 degrees. Calculate the spacing between the
+     diffracting planes in the copper metal.
+
+
+
+          n = 2dsin
+          1(1.315 Ǻ)=2×d×sin(50.5)
+
+          d = 2.83 Ǻ
+23
+
+## [L12 s24] Using Diffraction Data
+                Using Diffraction Data
+     X-ray diffraction measurements reveal that copper
+     crystallizes with a face-centered cubic lattice in which the
+     unit cell length is 3.62 Å. What is the radius of a copper
+     atom expressed in angstroms and in picometers?
+
+
+
+
+      This is basically a geometry problem.
+24
+
+## [L12 s25] Using Diffraction Data
+               Using Diffraction Data
+     Pythagorean theorem: a2 + b2 = c2
+     Where a = b = 3.62 Å sides and c = diagonal
+     2a2 = c2       and            c = 2a 2 = 2a
+     diagonal = 2  (3.62A) = 5.12A
+     diagonal = 4  rCu = 5.12 Å
+     rCu = 1.28 Å
+     Now convert to pm
+     Recall 1 Å = 1  10−10 m              and 1 pm = 1  10−12 m
+               1  10−10 m          1pm
+     1.28A                              −12
+                                                    = 128pm
+                    A            1  10         m
+25
+
+## [L12 s26] Learning Check
+                  Learning Check
+Silver packs together in a faced center cubic fashion. The
+interplanar distance, d, corresponds to the length of a
+side of the unit cell, and is 4.07 angstroms. What is the
+radius of a silver atom?
+
+
+                                a = 2 2r
+                               4.07 A = 2 2r
+                         a
+                                r = 0.536 Å
+
+
+                                                             26
+
+## [L12 s27] Ionic Crystals (e.g. NaCl and NaNO3)
+      Ionic Crystals (e.g. NaCl and NaNO3)
+
+     • Have cations and anions at lattice sites
+     • Are relatively hard
+     • Have high melting points
+     • Are brittle
+     • Have strong attractive forces between ions
+     • Do not conduct electricity in their solid states
+     • Conduct electricity well when molten
+
+
+
+27
+
+## [L12 s28] Sample Homework Problem
+            Sample Homework Problem
+     • Potassium chloride crystallizes with the rock salt
+       structure. When bathed in X-rays, the layers of atoms
+       corresponding to the surfaces of the unit cell produce a
+       diffracted beam of X-rays (λ=154 pm) at an angle of
+       6.97º. From this, calculate the density (g/cm3).
+
+
+
+
+28
+
+## [L12 s29] Your Turn!
+                            Your Turn!
+
+Yitterbium crystallizes with a face centered cubic lattice. The atomic
+  radius of Yitterbium is 175 pm. Determine the unit cell length.
+
+A. 495 pm
+B. 700 pm
+C. 350 pm
+D. 990 pm
+E. 247 pm
+
+29
+
+## [L12 s30] Your Turn! - Solution
+                   Your Turn! - Solution
+
+     diagonal of cube = 4r where r = atomic radius
+     diagonal of cube =     2 a where a = side of cube
+          4r       4 x 175 pm
+     a=        =                = 495 pm
+           2            2
+
+
+
+
+30
+
+## [L12 s31] Covalent Crystals
+                        Covalent Crystals
+
+     • Lattice positions occupied by atoms that are covalently
+       bonded to other atoms at neighboring lattice sites
+     • Also called network solids
+        • Interlocking network of covalent bonds extending all directions
+     • Covalent crystals tend to
+        • be very hard
+        • have very high melting points
+        • have strong attractions between
+          covalently bonded atoms
+
+
+31
+
+## [L12 s32] Covalent Crystals (Solid)
+             Covalent Crystals (Solid)
+• Diamond (all C)
+   • shown
+• SiO2 silicon oxide
+   • Alternating Si and O
+   • Basis of glass and quartz
+• Silicon carbide (SiC)
+
+
+
+
+                                         32
+
+## [L12 s33] Metallic Crystals
+     Metallic Crystals
+       • Simplest models
+          • Lattice positions of metallic crystal
+            occupied by positive ions
+          • Cations surrounded by “cloud” of
+            electrons
+             • formed by valence electrons
+             • extends throughout entire solid
+
+
+
+
+33
+
+## [L12 s34] Metallic Crystals
+                      Metallic Crystals
+     • Conduct heat and electricity
+        • By their movement, electrons transmit kinetic energy rapidly
+          through solid
+     • Have the luster characteristically associated with metals
+        • When light shines on metal
+        • Loosely held electrons vibrate easily
+        • Re-emit light with essentially same frequency and intensity
+
+
+
+
+34
+
+## [L12 s35] Learning Check:
+                        Learning Check:
+Classify the following in terms of most likely type of solid.
+Substance                    ionic molecular covalent metallic
+X: pulverizes when struck;
+non-conductive of heat
+and electricity                       ✓
+Y: White crystalline solid
+that conducts electrical
+current when molten or
+                             ✓
+dissolved
+Z: shiny, conductive,
+malleable with high
+melting temperature
+                                                            ✓
+
+                                                                35
+
+## [L12 s36] Your Turn!
+                      Your Turn!
+Molecular crystals can contain all of the listed attraction
+forces except:
+A. Dipole-dipole attractions
+B. Electrostatic forces
+C. London forces
+D. Hydrogen bonding
+
+
+
+
+                                                              36
+
+## [L12 s37] Do Solids Have Vapor Pressure ?
+                 Do Solids Have Vapor Pressure ?
+
+• Yes
+• At given T
+     • Some solid particles have enough KE so escape into vapor phase
+• When vapor particles collide with surface
+     • they can be captured
+• Equilibrium vapor pressure of solid
+     • P of vapor in equilibrium with solid
+
+
+
+
+37
+
+## [L12 s38] Boiling Point (b.p.)
+                    Boiling Point (b.p.)
+     • T at which vapor pressure of liquid = atmospheric pressure.
+     • Bp  as strength of IMF 
+     Normal boiling point
+     • T at which vapor pressure = 1 atm
+
+
+
+
+38
+
+## [L12 s39] Effects of HydrogenBonding
+     Effects of HydrogenBonding
+                   • Boiling points of H
+                     compounds of elements of
+                     Groups IVA, VA, VIA, and
+                     VIIA.
+                   • Boiling points of molecules
+                     with H bonding are higher
+                     than expected
+                   • Don’t follow rule that BP 
+                     as MM  (London forces
+                     )
+
+
+
+
+39
+
+## [L12 s40] Your Turn!
+                     Your Turn!
+Which of the following will affect the boiling point of a
+substance?
+A. Molecular mass of the material
+B. Intermolecular attractions
+C. The external pressure on the material
+D. All of these
+E. None of these
+
+
+
+
+                                                            40
+
+## [L12 s41] Heating Curve
+                   Heating Curve
+• Heat added at constant rate
+
+
+
+
+                                        Horizontal lines
+                                          Phase changes
+                                          Melting point
+                                          Boiling point
+
+
+
+ Diagonal lines
+    Heating of solid, liquid or gas
+                                                            41
+
+## [L12 s42] Cooling Curve
+              Cooling Curve
+• Heat removed at constant rate
+                                    Horizontal lines
+                                       Phase changes
+                                       Melting point
+                                       Boiling point
+                                     Diagonal lines
+                                        Cooling of solid,
+                                         liquid or gas
+
+
+ Supercooling
+   T of liquid dips below its freezing point
+
+                                                             42
+
+## [L12 s43] Your Turn!
+                               Your Turn!
+
+• How much heat, in J, is required to convert 10.00 g of ice at -10.00 oC to
+  water at
+  50.00 oC ?
+• Specific heat (J/g K): ice, 2.108, water, 1.487
+• Enthalpy of fusion = 6.010 kJ/mol54
+A. 5483 J
+B. 5643 J
+C. 2304 J
+D. 2364 J
+E. 62,400 J
+43
+
+## [L12 s44] Energies of Phase Changes
+               Energies of Phase Changes
+     • Expressed per mole
+     • Molar heat of fusion (Hfus)
+        • heat absorbed by 1 mole of solid when it melts to give liquid at
+          same T and P
+     • Molar heat of vaporization (Hvap )
+        • heat absorbed when 1 mole of liquid is changed to 1 mole of
+          vapor at constant T and P
+     • Molar heat of sublimation (Hsub )
+        • Heat absorbed by 1 mole of solid when it sublimes to give 1 mole
+          of vapor at constant T and P
+     • All of these quantities tend to  with ing intermolecular
+       forces
+44
+
+## [L12 s45] Le Chatelier‘s Principle
+                       Le Chatelier‘s Principle
+
+• Equilibria are often disturbed or upset
+• When dynamic equilibrium of system is upset by a disturbance
+     • System responds in direction that tends to counteract disturbance and, if
+       possible, restore equilibrium
+• Position of equilibrium
+     • used to refer to relative amounts of substance on each side of double
+       (equilibrium) arrows
+
+
+
+
+45
+
+## [L12 s46] Liquid Vapor Equilibrium
+                  Liquid Vapor Equilibrium
+
+                             Liquid + Heat  Vapor
+• ing T
+     • s amount of vapor
+     • s amount of liquid
+• Equilibrium has shifted
+     • = right shift
+     • more vapor is produced at expense of liquid
+• Temperature-pressure relationships can be represented using a phase
+  diagram
+
+46
+
+## [L12 s47] Phase Diagram
+                     Phase Diagram
+• Show the effects of both pressure and temperature on
+  phase changes
+• Boundaries between phases indicate equilibrium
+• Triple point:
+   • the temperature and pressure at which s, l, and g are all at
+     equilibrium
+• Critical point:
+   • the temperature and pressure at which a gas can no longer be
+     condensed
+   • TC = temperature at critical point
+   • PC = pressure at critical point
+
+
+
+                                                                    47
+
+## [L12 s48] Phase Diagram     • X axis = temperature
+Phase Diagram     • X axis = temperature
+                  • Y axis = pressure
+                  • As P  (T const), solid most
+                    likely
+                     • More compact
+                E • As T (P const), gas most
+                    likely
+                     • Higher energy
+                  • Each point = T and P
+                             0.01°C, 4.58 torr
+                     • B=
+    F
+                     • E = 100°C, 760 torr
+                     • F = –10°C, 2.15 torr
+
+
+                                                   48
+
+## [L12 s49] Phase Diagram of Water
+Phase Diagram of Water
+           • AB = vapor pressure curve
+             for ice
+           • BD = vapor pressure curve
+             for liquid water
+           • BC = melting point line
+           • B = triple point = T where
+             all 3 phases in equilibrium
+           • D = critical point
+              • T and P above which liquid
+                does not exist
+
+
+
+
+                                             49
+
+## [L12 s50] Case Study: An Ice Necklace
+     Case Study: An Ice Necklace
+• A cube of ice may be suspended on a
+  string simply by pressing the string into
+  the ice cube. As the string is pressed
+  onto the surface, it becomes
+  embedded into the ice.
+• Why does this happen?
+                                        ice_cube
+
+
+
+
+                                                   50
+
+## [L12 s51] Phase Diagram – CO2
+Phase Diagram – CO2
+              • Now line between
+                solid and liquid
+                slants to right
+              • More typical
+              • Where is Triple
+                point?
+              • Where is Critical
+                point?
+
+
+
+
+                                    51
+
+## [L12 s52] Supercritical Fluid
+                    Supercritical Fluid
+
+• Substance with temperature above its critical temperature (TC) and
+  density near its liquid density
+• Have unique properties that make them excellent solvents
+• Values of TC tend to  with increased intermolecular attractions
+  between particles
+
+
+
+
+52
+
+## [L12 s53] Your Turn!
+                   Your Turn!
+At 89 °C and 760 mmHg, what
+physical state is present?
+A. Solid
+B. Liquid
+C. Gas
+D. Supercritical fluid
+E. Not enough information is
+   given
+
+
+
+
+                                53

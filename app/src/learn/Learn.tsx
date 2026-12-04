@@ -42,7 +42,7 @@ export default function Learn({ lecture, section, cram }: { lecture: LectureId; 
         <div className="side-search"><SearchBox q={q} setQ={setQ} inputRef={sideSearch} /></div>
         <div className="side-list">
         {q.trim() ? <SearchResults q={q} onPick={() => setQ('')} /> : <>
-        <a className={'cram-link' + (cram ? ' on' : '')} href="#/learn/rangkuman"><b>★ Rangkuman</b><span>Everything for the quiz on one page</span></a>
+        <a className={'cram-link' + (cram ? ' on' : '')} href="#/learn/rangkuman"><b>★ Rangkuman</b><span>Everything for the final on one page</span></a>
         {LECTURES.map((l) => (
           <div key={l.id} className={'lec' + (l.id === lecture && !cram ? ' on' : '')} style={{ ['--c' as string]: l.color }}>
             <a className="lec-head" href={`#/learn/${l.id}`}><span className="dot" />{l.id.replace('L', '')}. {l.title}</a>

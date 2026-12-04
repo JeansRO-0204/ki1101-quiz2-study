@@ -1,4 +1,4 @@
-// Rangkuman: cram sheet for Quiz 2. Curated blocks per lecture (content/rangkuman.ts) + every section's key formulas, collected automatically.
+// Rangkuman: cram sheet for the final exam (L7–L12). Curated blocks per lecture (content/rangkuman.ts) + every section's key formulas, collected automatically.
 import { CONTENT } from '../content'
 import { RANGKUMAN } from '../content/rangkuman'
 import { LECTURES } from '../types'
@@ -9,7 +9,7 @@ export default function Rangkuman() {
   return (
     <div className="cram">
       <header className="lec-banner cram-banner" style={{ ['--c' as string]: '#0a84ff' }}>
-        <small>Quiz 2 · L7–L10</small>
+        <small>Final exam · L7–L12</small>
         <h1>Rangkuman</h1>
         <p>Everything worth cramming on one page: definitions, rules, formulas, tables and the usual traps. Each block links back to the full section.</p>
         <div className="cram-tools">

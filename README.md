@@ -1,4 +1,6 @@
-# KI1101 Quiz 2 study site (L7–L10: atoms & bonding)
+# KI1101 study site: final exam (L7–L12)
+
+Built for Quiz 2 (L7–L10), now extended to the final exam with L11 Intermolecular forces & liquids and L12 Solids.
 
 ## Run
 ```bash
@@ -7,11 +9,11 @@ cd app && npm install && npm run dev   # http://localhost:5180
 Progress (quiz history, flashcards, workspace layout, notes) is saved in your browser's localStorage. Use Practice → Progress → Export to back it up.
 
 ## Sections
-- **Materials**: 40 sections across L7–L10, with slide citations (click a chip to open the slide) and 23 embedded interactive workbenches. Learn mode checks each step with hints; Test mode stays silent until the final Check.
+- **Materials**: sections across L7–L12, with slide citations (click a chip to open the slide) and 28 embedded interactive workbenches (L11: IMF identifier, vapour equilibrium; L12: 3D unit cells, Bragg diffraction, phase diagrams and heating curves). Learn mode checks each step with hints; Test mode stays silent until the final Check.
 - **Practice**:
-  - Quiz: 215 questions, including every "Your Turn!"/"Learning Check" slide question word for word.
-  - Drill: 21 endless randomized generators.
-  - Flashcards: 125 cards (Leitner).
+  - Quiz: 442 questions, including every "Your Turn!"/"Learning Check" slide question word for word.
+  - Drill: 31 endless randomized generators.
+  - Flashcards: 193 cards (Leitner).
   - Past quizzes: KI1101 Quiz 2 papers from 2021–2025 with every part answerable, in English and Indonesian (EN/ID switch). Out-of-scope problems are shown but kept out of the quiz pool.
   - Mock: timed 30-minute quiz.
   - Hints: every question in Learn mode has a hint ladder. It reveals the hints first, then the worked solution one step at a time.

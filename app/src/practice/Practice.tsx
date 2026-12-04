@@ -15,8 +15,9 @@ import { go, lecColor, pct, setPreset } from './ui'
 import { AppIcon, IconCards, IconChart, IconInfinity, IconPencil, IconTimer, IconBook } from '../lib/icons'
 import type { ReactNode } from 'react'
 
-const TABS: [string, string][] = [['', 'Overview'], ['quiz', 'Quiz'], ['past', 'Past quizzes'], ['drill', 'Drill'], ['cards', 'Flashcards'], ['mock', 'Mock'], ['progress', 'Progress']]
-const EXAM = new Date(2026, 10, 10, 8, 0, 0) // Tue 10 Nov 2026
+const TABS: [string, string][] = [['', 'Overview'], ['quiz', 'Quiz'], ['past', 'Past papers'], ['drill', 'Drill'], ['cards', 'Flashcards'], ['mock', 'Mock'], ['progress', 'Progress']]
+/** Final exam (UAS) date; null hides the countdown until the date is known. */
+const EXAM: Date | null = null
 
 export default function Practice({ sub, arg }: { sub?: string; arg?: string }) {
   const body = sub === 'past' ? <Past arg={arg} /> : sub === 'quiz' ? <Quiz /> : sub === 'drill' ? <Drill /> : sub === 'cards' ? <Cards /> : sub === 'mock' ? <Mock /> : sub === 'progress' ? <Progress /> : <Hub />
@@ -31,6 +32,7 @@ export default function Practice({ sub, arg }: { sub?: string; arg?: string }) {
 }
 
 function daysLeft() {
+  if (!EXAM) return null
   const t = new Date(); t.setHours(0, 0, 0, 0)
   const e = new Date(EXAM); e.setHours(0, 0, 0, 0)
   return Math.round((e.getTime() - t.getTime()) / 86400000)
@@ -48,20 +50,22 @@ function Hub() {
       <div className="pr-hero">
         <div>
           <h2>Practice</h2>
-          <p className="muted">Quiz 2 covers L7 Atomic structure, L8 Bonding basics, L9 Molecular structure and L10 Bonding theory.</p>
+          <p className="muted">The final exam covers L7 Atomic structure, L8 Bonding basics, L9 Molecular structure, L10 Bonding theory, L11 Intermolecular forces & liquids and L12 Solids.</p>
         </div>
-        <div className={'pr-count' + (d <= 3 ? ' urgent' : '')}>
-          <b>{d > 0 ? d : d === 0 ? 'Today' : '–'}</b>
-          <span>{d > 1 ? 'days to the quiz' : d === 1 ? 'day to the quiz' : d === 0 ? 'quiz day, good luck' : 'quiz passed'}<br /><small>Tue 10 Nov 2026</small></span>
-        </div>
+        {d != null && EXAM && (
+          <div className={'pr-count' + (d <= 3 ? ' urgent' : '')}>
+            <b>{d > 0 ? d : d === 0 ? 'Today' : '–'}</b>
+            <span>{d > 1 ? 'days to the final' : d === 1 ? 'day to the final' : d === 0 ? 'exam day, good luck' : 'exam passed'}<br /><small>{EXAM.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</small></span>
+          </div>
+        )}
       </div>
       {USING_SAMPLE_Q && <div className="pr-banner">The question bank is still being written: the quiz uses a small <b>dev sample</b>; drill and mock already work with generated questions.</div>}
       <div className="pr-modes">
         <ModeCard sub="quiz" icon={<IconPencil size={22} />} tint="#007aff" title="Quiz" text="Pick lectures, topics and question types. Learn mode checks every step; Test mode saves feedback for the end." meta={`${POOL_Q.length} questions`} />
-        <ModeCard sub="past" icon={<IconBook size={22} />} tint="#5e5ce6" title="Past quizzes" text="Previous years’ Quiz 2 papers (2021–2025), in English and Indonesian, with step-by-step hints and worked solutions." meta={`${PAST_PAPERS.length} papers`} />
+        <ModeCard sub="past" icon={<IconBook size={22} />} tint="#5e5ce6" title="Past papers" text="Last year’s final (UAS 2025, both sessions, L7–L12) plus Quiz 2 papers 2021–2025 (L7–L10), in English and Indonesian, with step-by-step hints and worked solutions." meta={`${PAST_PAPERS.length} papers`} />
         <ModeCard sub="drill" icon={<IconInfinity size={24} />} tint="#af52de" title="Drill" text="Endless fresh numeric and conceptual problems with random values and full worked solutions." meta={`${GENERATORS.length} generators`} />
         <ModeCard sub="cards" icon={<IconCards size={22} />} tint="#ff9f0a" title="Flashcards" text="Leitner boxes at 1, 2, 4 and 8 days. Flip with Space, grade 1–4." meta={due ? `${due} due today` : 'nothing due'} accent={due > 0} />
-        <ModeCard sub="mock" icon={<IconTimer size={22} />} tint="#ff453a" title="Mock quiz" text="A timed mixed exam balanced across L7–L10. No feedback until you submit." meta="30 min" />
+        <ModeCard sub="mock" icon={<IconTimer size={22} />} tint="#ff453a" title="Mock quiz" text="A timed mixed exam balanced across L7–L12. No feedback until you submit." meta="30 min" />
         <ModeCard sub="progress" icon={<IconChart size={22} />} tint="#30b857" title="Progress" text="Accuracy by lecture and topic, weak spots, backups." meta={atts.length ? `${pct(correct / atts.length)} of ${atts.length}` : 'no attempts yet'} />
         {store.flagged.length > 0 && (
           <button className="pr-mode flag" onClick={() => { setPreset({ flaggedOnly: true }); go('quiz') }}>

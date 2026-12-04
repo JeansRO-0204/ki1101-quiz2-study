@@ -1,12 +1,14 @@
 // Shared contracts. Every agent builds against these; do not change shapes without updating all users.
 import type { ComponentType, LazyExoticComponent } from 'react'
 
-export type LectureId = 'L7' | 'L8' | 'L9' | 'L10'
+export type LectureId = 'L7' | 'L8' | 'L9' | 'L10' | 'L11' | 'L12'
 export const LECTURES: { id: LectureId; title: string; short: string; color: string }[] = [
   { id: 'L7', title: 'Atomic Structure', short: 'Atoms', color: '#7c3aed' },
   { id: 'L8', title: 'Basics of Chemical Bonding', short: 'Bonding basics', color: '#0891b2' },
   { id: 'L9', title: 'Molecular Structure', short: 'Lewis & resonance', color: '#d97706' },
   { id: 'L10', title: 'Chemical Bonding Theory', short: 'VSEPR, VB, MO', color: '#db2777' },
+  { id: 'L11', title: 'Intermolecular Forces & Liquids', short: 'IMFs & liquids', color: '#16a34a' },
+  { id: 'L12', title: 'Solids', short: 'Solids & phase diagrams', color: '#2563eb' },
 ]
 
 /** learn = hint after every step and unlock steps one by one; test = no hints until the final Check. */
@@ -173,7 +175,7 @@ export interface PastProblem {
   /** shared problem text above the parts (data, figures described in words), EN + ID */
   intro?: string
   introId?: string
-  /** true when the problem is outside L7–L10 (e.g. thermochemistry): shown in the paper, kept out of the quiz pool */
+  /** true when the problem is outside L7–L12 (e.g. thermochemistry): shown in the paper, kept out of the quiz pool */
   outOfScope?: boolean
   parts: Question[]
 }

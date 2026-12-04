@@ -3,6 +3,8 @@
 import { CONST } from '../lib/kit'
 import { AUFBAU, CAP, el } from '../lib/chem/elements'
 import type { LectureId, MCQ, NumericQ, Question } from '../types'
+import { generators as G11 } from './gen/L11'
+import { generators as G12 } from './gen/L12'
 
 export interface Generator {
   id: string
@@ -745,6 +747,7 @@ const gMOCmp: Generator = {
 
 export const GENERATORS: Generator[] = [
   gWave, gPhoton, gBohr, gSeries, gPhoto, gQN, gCounts, gConfig, gUnpaired, gTrend, gIso, gDEN, gLattice, gValence, gFormal, gVSEPR, gHybrid, gSigmaPi, gMOBO, gMOMag, gMOCmp,
+  ...G11, ...G12,
 ]
 export const GEN_BY_ID = new Map(GENERATORS.map((g) => [g.id, g]))
 export function generate(id?: string): Question {

@@ -1,6 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import { SlideCtx, SlideLightbox } from './lib/kit'
-import type { LectureId } from './types'
+import { LECTURES, type LectureId } from './types'
 // each top-level page is its own chunk: Materials doesn't download the question bank, Practice doesn't download the workspace…
 const Learn = lazy(() => import('./learn/Learn'))
 const Practice = lazy(() => import('./practice/Practice'))
@@ -14,7 +14,7 @@ function parse(hash: string): Route {
   if (page === 'practice') return { page: 'practice', sub: a, arg: b }
   if (page === 'workspace') return { page: 'workspace' }
   if (a === 'rangkuman') return { page: 'learn', lecture: 'L7', cram: true }
-  const lecture = (['L7', 'L8', 'L9', 'L10'].includes(a) ? a : 'L7') as LectureId
+  const lecture = (LECTURES.some((l) => l.id === a) ? a : 'L7') as LectureId
   return { page: 'learn', lecture, section: b }
 }
 
@@ -32,7 +32,7 @@ export default function App() {
     <SlideCtx.Provider value={openSlide}>
       <div className="shell">
         <nav className="topnav">
-          <a className="logo" href="#/learn/L7"><AppIcon size={30} tint="#0a84ff"><IconAtom size={19} /></AppIcon>KI1101 <span>Quiz 2 · Atoms & Bonding</span></a>
+          <a className="logo" href="#/learn/L7"><AppIcon size={30} tint="#0a84ff"><IconAtom size={19} /></AppIcon>KI1101 <span>Final · L7–L12</span></a>
           <div className="tabs">
             <a className={route.page === 'learn' ? 'on' : ''} href={`#/learn/${route.page === 'learn' ? route.lecture : 'L7'}`}><IconBook size={16} /><span className="lbl">Materials</span></a>
             <a className={route.page === 'practice' ? 'on' : ''} href="#/practice"><IconChecklist size={16} /><span className="lbl">Practice</span></a>

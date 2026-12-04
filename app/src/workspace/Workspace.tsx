@@ -159,7 +159,7 @@ function Launcher({ onPick, onClose }: { onPick: (id: string) => void; onClose: 
   useEffect(() => { ref.current?.focus() }, [])
   const groups = useMemo(() => {
     const t = q.trim().toLowerCase()
-    const order: (string)[] = ['quiz', 'L7', 'L8', 'L9', 'L10', 'tool']
+    const order: (string)[] = ['quiz', ...LECTURES.map((l) => l.id), 'tool']
     return order.map((g) => ({
       g,
       title: g === 'tool' ? 'Tools' : g === 'quiz' ? 'Quizzes & past papers' : `${g} · ${LECTURES.find((l) => l.id === g)?.title}`,

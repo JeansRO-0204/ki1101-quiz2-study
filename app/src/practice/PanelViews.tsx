@@ -46,7 +46,7 @@ export function QuickQuiz(_: WidgetProps) {
     <KeysCtx.Provider value={false}>
       <div className="qq">
         <div className="qq-bar">
-          <div className="seg">{(['all', 'past', 'slide'] as const).map((s) => <button key={s} className={src === s ? 'on' : ''} onClick={() => { setSrc(s); setN(0) }}>{s === 'all' ? 'All' : s === 'past' ? 'Past quizzes' : 'Slides'}</button>)}</div>
+          <div className="seg">{(['all', 'past', 'slide'] as const).map((s) => <button key={s} className={src === s ? 'on' : ''} onClick={() => { setSrc(s); setN(0) }}>{s === 'all' ? 'All' : s === 'past' ? 'Past papers' : 'Slides'}</button>)}</div>
           <div className="qq-lecs">{LECTURES.map((l) => <button key={l.id} className={'qq-lec' + (lecs.includes(l.id) ? ' on' : '')} style={{ ['--c' as string]: l.color }} onClick={() => toggle(l.id)}>{l.id}</button>)}</div>
           <span className="grow" />
           {stats.done > 0 && <span className="chip">{Math.round((stats.score / stats.done) * 100)}% · {stats.done}</span>}
