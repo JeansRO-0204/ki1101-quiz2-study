@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import { LECTURES, type LectureId, type Question } from '../types'
 import { SLIDE_COUNT, useLocalState } from '../lib/kit'
-import { KISI, allocateKisi, buildKisiMock, kisiBankCount } from './kisi'
+import { KISI, buildKisiMock } from './kisi'
+import { KisiList } from './KisiList'
 import { WIDGET } from '../registry'
 import { GENERATORS } from './generators'
 import { POOL_Q, shuffled } from './pool'
@@ -54,8 +55,6 @@ export default function Mock() {
   if (run) return <Session key={run.key} title={kisiOn ? 'Mock UAS (kisi-kisi)' : 'Mock quiz'} questions={run.qs} mode={run.mode} src="mock" timeLimit={run.minutes ? run.minutes * 60 : undefined} onExit={() => setRun(null)}
     onRetry={(qs, mode) => setRun({ key: Date.now(), qs, minutes: 0, mode })} />
   const alloc = allocate(cfg.n, cfg.by)
-  const kAlloc = allocateKisi(cfg.n, cfg.kisi)
-  const toggle = (id: string) => setCfg({ ...cfg, kisi: cfg.kisi.includes(id) ? cfg.kisi.filter((x) => x !== id) : KISI.filter((k) => k.id === id || cfg.kisi.includes(k.id)).map((k) => k.id) })
   const canStart = !kisiOn || cfg.kisi.length > 0
   const start = () => setRun({ key: Date.now(), qs: kisiOn ? buildKisiMock(cfg.n, cfg.kisi) : buildMock(cfg.n, cfg.by), minutes: cfg.minutes, mode: 'test' })
   return (
@@ -80,33 +79,9 @@ export default function Mock() {
             <p className="muted pr-small">About 60% of each lecture's share comes from the bank (when it has enough), the rest from generators.</p>
           </section>
         ) : (
-          <section className="pr-card kisi">
-            <div className="kisi-head">
-              <h3>Kisi-kisi UAS</h3>
-              <span className="kisi-all">
-                <button className="btn ghost sm" onClick={() => setCfg({ ...cfg, kisi: KISI.map((k) => k.id) })}>All</button>
-                <button className="btn ghost sm" onClick={() => setCfg({ ...cfg, kisi: [] })}>None</button>
-              </span>
-            </div>
-            <p className="muted pr-small">The outline the SF (Farmasi) lecturer shared for the final. Tick what you want in the paper; questions come in this order, easiest first.</p>
-            {KISI.map((k, i) => {
-              const on = cfg.kisi.includes(k.id)
-              return (
-                <label key={k.id} className={`kisi-row${on ? ' on' : ''}`}>
-                  <input type="checkbox" checked={on} onChange={() => toggle(k.id)} />
-                  <span className="kisi-n">{i + 1}</span>
-                  <span className="kisi-main">
-                    <b>{k.title}</b>
-                    <span className="kisi-orig">“{k.orig}”</span>
-                    {k.note && <span className="kisi-note">{k.note}</span>}
-                    <span className="kisi-meta">{kisiBankCount(k)} bank questions · {new Set(k.gens).size} generator{new Set(k.gens).size === 1 ? '' : 's'}</span>
-                  </span>
-                  <b className="kisi-count">{on ? kAlloc[k.id] ?? 0 : '–'}</b>
-                </label>
-              )
-            })}
-            <p className="muted pr-small">Each item is about half bank questions (including the UAS 2025 papers) and half freshly generated. Drawing questions aren't auto-graded, so practise those in Past papers.</p>
-          </section>
+          <KisiList ids={cfg.kisi} setIds={(kisi) => setCfg({ ...cfg, kisi })} n={cfg.n}
+            intro="The outline the SF (Farmasi) lecturer shared for the final. Tick what you want in the paper; questions come in this order, easiest first."
+            foot={<>Each item is about half bank questions (including the UAS 2025 papers) and half freshly generated. Drawing questions aren't auto-graded: practise those in <a href="#/practice/kisi">Kisi-kisi practice</a>.</>} />
         )}
       </div>
     </div>

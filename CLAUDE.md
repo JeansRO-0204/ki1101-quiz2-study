@@ -44,7 +44,7 @@ The final's date isn't set yet (`EXAM` in `practice/Practice.tsx`).
     - `past/p2021..p2025.ts`: Quiz 2 past papers (L7–L10); `past/uas25s1.ts` / `uas25s2.ts`: the 2025 final (UAS), both sessions (L7–L12). All bilingual, with hints and work. Papers sort newest first, finals before quizzes.
     - `pastMeta.ts`: titles only; keep in sync with `past/`
     - `pastFigures.ts`: cropped figures in `public/past/`
-  - `practice/kisi.ts`: the UAS kisi-kisi from the SF lecturer (8 items → bank topics + generators). Mock's "Kisi-kisi UAS" blueprint builds from it, in outline order.
+  - `practice/kisi.ts`: the UAS kisi-kisi from the SF lecturer (8 items → bank topics + generators). Mock's "Kisi-kisi UAS" blueprint (timed) and `KisiPractice.tsx` (Practice → Kisi-kisi: learn mode, no timer, optional drawing questions, per-item accuracy) both build from it; `KisiList.tsx` is the shared checklist. Keep the page file name distinct from `kisi.ts`: macOS treats `Kisi.tsx` and `kisi.ts` as the same file.
   - `practice/gen/L11|L12.ts` and `practice/topicRefs/L11|L12.ts`: per-lecture generators and topic→section links, merged into `generators.ts` and `refs.ts`.
   - `widgets/L7..L12, tools/`: workbenches, registered in each folder's `index.ts` → `registry.ts`. Tools: ptable, notepad, equations, sketch, scratch (Scratchpad).
   - `workspace/Workspace.tsx`:

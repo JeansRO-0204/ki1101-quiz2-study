@@ -65,10 +65,17 @@ export const KISI: KisiItem[] = [
   },
 ]
 
-const usable = (q: Question) => q.kind !== 'open' && (q.kind !== 'widget' || WIDGET.has(q.widget))
+const usable = (q: Question, open = false) => (open || q.kind !== 'open') && (q.kind !== 'widget' || WIDGET.has(q.widget))
+const inItem = (it: KisiItem, q: Pick<Question, 'lecture' | 'topic'>) => it.topics.includes(`${q.lecture}|${q.topic}`)
 
 /** Bank questions available for an item (for the composition panel). */
-export const kisiBankCount = (it: KisiItem) => POOL_Q.filter((q) => usable(q) && it.topics.includes(`${q.lecture}|${q.topic}`)).length
+export const kisiBankCount = (it: KisiItem, open = false) => POOL_Q.filter((q) => usable(q, open) && inItem(it, q)).length
+
+/** Your accuracy on an item, from logged attempts (bank topics plus the item's generators). */
+export function kisiStats(it: KisiItem, attempts: { lecture: string; topic: string; correct: boolean; gen?: string }[]) {
+  const mine = attempts.filter((a) => (a.gen ? it.gens.includes(a.gen) : inItem(it, { lecture: a.lecture as Question['lecture'], topic: a.topic })))
+  return { n: mine.length, acc: mine.length ? mine.filter((a) => a.correct).length / mine.length : 0 }
+}
 
 /** Split n across the chosen items as evenly as possible; earlier (easier) items get any remainder. */
 export function allocateKisi(n: number, ids: string[]): Record<string, number> {
@@ -78,19 +85,23 @@ export function allocateKisi(n: number, ids: string[]): Record<string, number> {
   return out
 }
 
-/** A mock paper that follows the kisi-kisi: one block per ticked item, in outline order, about half bank and half generated. */
-export function buildKisiMock(n: number, ids: string[]): Question[] {
+/**
+ * A question set that follows the kisi-kisi: one block per ticked item, about half bank and half generated.
+ * `open` adds the drawing/explain questions (self-checked, so practice only); `mixed` shuffles across items.
+ */
+export function buildKisiSet(n: number, ids: string[], opts: { open?: boolean; mixed?: boolean } = {}): Question[] {
   const alloc = allocateKisi(n, ids)
   const out: Question[] = []
   for (const it of KISI) {
     const want = alloc[it.id]
     if (!want) continue
-    const bank = shuffled(POOL_Q.filter((q) => usable(q) && it.topics.includes(`${q.lecture}|${q.topic}`)))
+    const bank = shuffled(POOL_Q.filter((q) => usable(q, opts.open) && inItem(it, q)))
     const gens = shuffled(it.gens.map((g) => GEN_BY_ID.get(g)).filter((g) => g != null))
     const picked = bank.slice(0, Math.ceil(want / 2))
     for (let i = 0; picked.length < want && gens.length && i < 50; i++) picked.push(gens[i % gens.length].make())
     for (const q of bank) { if (picked.length >= want) break; if (!picked.includes(q)) picked.push(q) }
     out.push(...shuffled(picked))
   }
-  return out
+  return opts.mixed ? shuffled(out) : out
 }
+export const buildKisiMock = (n: number, ids: string[]) => buildKisiSet(n, ids)

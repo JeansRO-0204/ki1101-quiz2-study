@@ -12,15 +12,17 @@ import { POOL_C, POOL_Q, USING_SAMPLE_Q } from './pool'
 import { isDue, usePStore, weakest } from './store'
 import { GENERATORS } from './generators'
 import { go, lecColor, pct, setPreset } from './ui'
-import { AppIcon, IconCards, IconChart, IconInfinity, IconPencil, IconTimer, IconBook } from '../lib/icons'
+import { AppIcon, IconCards, IconChart, IconChecklist, IconInfinity, IconPencil, IconTimer, IconBook } from '../lib/icons'
+import KisiPractice from './KisiPractice'
+import { KISI } from './kisi'
 import type { ReactNode } from 'react'
 
-const TABS: [string, string][] = [['', 'Overview'], ['quiz', 'Quiz'], ['past', 'Past papers'], ['drill', 'Drill'], ['cards', 'Flashcards'], ['mock', 'Mock'], ['progress', 'Progress']]
+const TABS: [string, string][] = [['', 'Overview'], ['quiz', 'Quiz'], ['past', 'Past papers'], ['kisi', 'Kisi-kisi'], ['drill', 'Drill'], ['cards', 'Flashcards'], ['mock', 'Mock'], ['progress', 'Progress']]
 /** Final exam (UAS) date; null hides the countdown until the date is known. */
 const EXAM: Date | null = null
 
 export default function Practice({ sub, arg }: { sub?: string; arg?: string }) {
-  const body = sub === 'past' ? <Past arg={arg} /> : sub === 'quiz' ? <Quiz /> : sub === 'drill' ? <Drill /> : sub === 'cards' ? <Cards /> : sub === 'mock' ? <Mock /> : sub === 'progress' ? <Progress /> : <Hub />
+  const body = sub === 'past' ? <Past arg={arg} /> : sub === 'quiz' ? <Quiz /> : sub === 'drill' ? <Drill /> : sub === 'cards' ? <Cards /> : sub === 'mock' ? <Mock /> : sub === 'kisi' ? <KisiPractice /> : sub === 'progress' ? <Progress /> : <Hub />
   return (
     <div className="pr-root">
       <nav className="pr-nav">
@@ -63,6 +65,7 @@ function Hub() {
       <div className="pr-modes">
         <ModeCard sub="quiz" icon={<IconPencil size={22} />} tint="#007aff" title="Quiz" text="Pick lectures, topics and question types. Learn mode checks every step; Test mode saves feedback for the end." meta={`${POOL_Q.length} questions`} />
         <ModeCard sub="past" icon={<IconBook size={22} />} tint="#5e5ce6" title="Past papers" text="Last year’s final (UAS 2025, both sessions, L7–L12) plus Quiz 2 papers 2021–2025 (L7–L10), in English and Indonesian, with step-by-step hints and worked solutions." meta={`${PAST_PAPERS.length} papers`} />
+        <ModeCard sub="kisi" icon={<IconChecklist size={22} />} tint="#34aadc" title="Kisi-kisi practice" text="The lecturer’s UAS outline, item by item, at your own pace: hints and step checks on, no timer. Drill one item or mix them." meta={`${KISI.length} items`} />
         <ModeCard sub="drill" icon={<IconInfinity size={24} />} tint="#af52de" title="Drill" text="Endless fresh numeric and conceptual problems with random values and full worked solutions." meta={`${GENERATORS.length} generators`} />
         <ModeCard sub="cards" icon={<IconCards size={22} />} tint="#ff9f0a" title="Flashcards" text="Leitner boxes at 1, 2, 4 and 8 days. Flip with Space, grade 1–4." meta={due ? `${due} due today` : 'nothing due'} accent={due > 0} />
         <ModeCard sub="mock" icon={<IconTimer size={22} />} tint="#ff453a" title="Mock quiz" text="A timed mixed exam, balanced across L7–L12 or following the lecturer’s kisi-kisi for the UAS. No feedback until you submit." meta="30 min" />
