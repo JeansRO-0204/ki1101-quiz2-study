@@ -75,7 +75,7 @@ export default function QuestionView(props: Props & { hideMeta?: boolean }) {
           <span className="chip">{q.lecture}</span>
           <span className="chip">{q.topic}</span>
           {q.source === 'slide' && <span className="chip pq-slide" title="Taken from a slide exercise">slide</span>}
-          {q.past && <span className="chip pq-past" title={q.past.paper.startsWith('uas') ? 'From a past KI1101 final exam' : 'From a past KI1101 Quiz 2'}>{pastChip(q.past.paper)} · {q.past.label}</span>}
+          {q.past && <span className="chip pq-past" title={q.past.paper.endsWith('latihan') ? 'From a practice final (predicted questions)' : q.past.paper.startsWith('uas') ? 'From a past KI1101 final exam' : 'From a past KI1101 Quiz 2'}>{pastChip(q.past.paper)} · {q.past.label}</span>}
           {q.difficulty && <span className="pq-diff" title={`Difficulty ${q.difficulty}/3`}>{'●'.repeat(q.difficulty)}<i>{'●'.repeat(3 - q.difficulty)}</i></span>}
           {q.indo && <><span className="grow" /><LangSwitch lang={lang} setLang={setLang} /></>}
         </div>
@@ -542,6 +542,7 @@ function WidgetView({ q, mode, initial, onSubmit, onNext, nextLabel }: Props & {
 
 /** "UAS 2025 S1" for finals ("uas-2025-s1"), "Kuis 2 2025" for quizzes ("kuis2-2025"). */
 function pastChip(id: string) {
+  if (id.endsWith('-latihan')) return 'Latihan UAS'
   const u = id.match(/^uas-(\d{4})-s(\d)$/)
   return u ? `UAS ${u[1]} S${u[2]}` : `Kuis 2 ${id.match(/\d{4}$/)?.[0] ?? ''}`
 }

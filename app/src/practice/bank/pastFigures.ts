@@ -4,6 +4,7 @@ export interface PastFigure { src: string; alt: string; altId: string; wide?: bo
 const f = (file: string, alt: string, altId: string, wide = false): PastFigure => ({ src: `past/${file}.png`, alt, altId, wide })
 
 export const PAST_FIGURES: Record<string, PastFigure[]> = {
+  'uas-2026-latihan:2': [f('ul26-axes', 'Empty phase-diagram axes: P (atm) against T (°C).', 'Sumbu diagram fasa kosong: P (atm) terhadap T (°C).')],
   'uas-2025-s1:1': [f('u25s1-spectrum', 'Emission line spectrum, wavelength increasing to the right: one line far right, then X, then Y, then lines converging to the series limit.', 'Spektrum emisi garis, panjang gelombang naik ke kanan: satu garis paling kanan, lalu X, lalu Y, lalu garis-garis menuju batas deret.', true), f('u25s1-orbitals', 'Four orbitals: s sphere, p_z, d_z² (lobes plus torus), f_z³ (lobes plus two rings).', 'Empat orbital: bola s, p_z, d_z² (cuping dan donat), f_z³ (cuping dan dua cincin).', true)],
   'uas-2025-s1:2': [f('u25s1-skeleton', 'Skeleton H C N C H: O above the first C, H above the second C, H below N and below the second C.', 'Kerangka H C N C H: O di atas C pertama, H di atas C kedua, H di bawah N dan di bawah C kedua.')],
   'uas-2025-s1:3': [f('u25s1-mo', 'Blank MO diagram for CO: left atom AOs higher; σ2s, σ*2s, π2p, σ2p, π*2p, σ*2p.', 'Diagram OM kosong untuk CO: AO atom kiri lebih tinggi; σ2s, σ*2s, π2p, σ2p, π*2p, σ*2p.')],

@@ -13,8 +13,8 @@ import { go, setPreset } from './ui'
 import { AppIcon, IconPopOut, IconChevronLeft, IconChevronRight, IconFlag, IconInfoFill } from '../lib/icons'
 
 const T = {
-  en: { source: 'Papers pulled from the STEI-K 25 ACADS (academic drive) site.', title: 'Past papers', sub: 'Last year’s KI1101 final (UAS, L7–L12) and previous Quiz 2 papers (L7–L10), with hints and worked solutions. Indonesian originals are kept: switch with EN / ID.', problems: 'problems', parts: 'parts', min: 'min', back: 'Past papers', constants: 'Constants given on the paper', soal: 'Problem', pts: 'pts', oos: 'Outside L7–L12: not on your final', none: 'No past papers loaded yet.', done: 'answered', quiz: 'Quiz me on all past questions' },
-  id: { source: 'Soal diambil dari situs ACADS (academic drive) STEI-K 25.', title: 'Soal tahun lalu', sub: 'Soal UAS KI1101 tahun lalu (L7–L12) dan Kuis 2 tahun-tahun sebelumnya (L7–L10), lengkap dengan petunjuk dan pembahasan.', problems: 'soal', parts: 'bagian', min: 'menit', back: 'Soal tahun lalu', constants: 'Tetapan yang diberikan', soal: 'Soal', pts: 'poin', oos: 'Di luar L7–L12: tidak keluar di UAS', none: 'Belum ada soal.', done: 'terjawab', quiz: 'Latihan semua soal tahun lalu' },
+  en: { source: 'Papers pulled from the STEI-K 25 ACADS (academic drive) site.', title: 'Past papers', sub: 'Last year’s KI1101 final (UAS, L7–L12), a practice final built from the kisi-kisi, and previous Quiz 2 papers (L7–L10), with hints and worked solutions. Indonesian originals are kept: switch with EN / ID.', problems: 'problems', parts: 'parts', min: 'min', back: 'Past papers', constants: 'Constants given on the paper', soal: 'Problem', pts: 'pts', oos: 'Outside L7–L12: not on your final', none: 'No past papers loaded yet.', done: 'answered', quiz: 'Quiz me on all past questions' },
+  id: { source: 'Soal diambil dari situs ACADS (academic drive) STEI-K 25.', title: 'Soal tahun lalu', sub: 'Soal UAS KI1101 tahun lalu (L7–L12), latihan UAS prediksi dari kisi-kisi, dan Kuis 2 tahun-tahun sebelumnya (L7–L10), lengkap dengan petunjuk dan pembahasan.', problems: 'soal', parts: 'bagian', min: 'menit', back: 'Soal tahun lalu', constants: 'Tetapan yang diberikan', soal: 'Soal', pts: 'poin', oos: 'Di luar L7–L12: tidak keluar di UAS', none: 'Belum ada soal.', done: 'terjawab', quiz: 'Latihan semua soal tahun lalu' },
 }
 
 export default function Past({ arg }: { arg?: string }) {
@@ -88,7 +88,7 @@ export function Paper({ paper, embedded }: { paper: PastPaper; embedded?: boolea
           <LangSwitch lang={lang} setLang={setLang} />
         </div>
       </div>
-      <div className="pp-note"><IconInfoFill size={16} /><span>{t.source}</span></div>
+      {!paper.id.endsWith('latihan') && <div className="pp-note"><IconInfoFill size={16} /><span>{t.source}</span></div>}
       {paper.note && <div className="pp-note"><IconInfoFill size={16} /><span>{paper.note}</span></div>}
       {(paper.constants || paper.constantsId) && (
         <details className="pp-const">

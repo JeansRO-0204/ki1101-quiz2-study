@@ -41,7 +41,7 @@ The final's date isn't set yet (`EXAM` in `practice/Practice.tsx`).
     - `Past.tsx` / `PastFigures.tsx` / `PanelViews.tsx` / `panels.ts`: past papers and the Workspace quiz panels
   - `practice/bank/`:
     - `L7..L12.ts`: question bank and flashcards
-    - `past/p2021..p2025.ts`: Quiz 2 past papers (L7–L10); `past/uas25s1.ts` / `uas25s2.ts`: the 2025 final (UAS), both sessions (L7–L12). All bilingual, with hints and work. Papers sort newest first, finals before quizzes.
+    - `past/p2021..p2025.ts`: Quiz 2 past papers (L7–L10); `past/uas25s1.ts` / `uas25s2.ts`: the 2025 final (UAS), both sessions (L7–L12). `past/uasLatihan.ts` (`uas-2026-latihan`): a predicted-questions practice final written from the kisi-kisi (not an official paper; chip "Latihan UAS"; its blank-axes crop is `ul26-axes.png`). All bilingual, with hints and work. Papers sort newest first, finals before quizzes.
     - `pastMeta.ts`: titles only; keep in sync with `past/`
     - `pastFigures.ts`: cropped figures in `public/past/`
   - `practice/kisi.ts`: the UAS kisi-kisi from the SF lecturer (8 items → bank topics + generators). Mock's "Kisi-kisi UAS" blueprint (timed) and `KisiPractice.tsx` (Practice → Kisi-kisi: learn mode, no timer, optional drawing questions, per-item accuracy) both build from it; `KisiList.tsx` is the shared checklist. Keep the page file name distinct from `kisi.ts`: macOS treats `Kisi.tsx` and `kisi.ts` as the same file.
